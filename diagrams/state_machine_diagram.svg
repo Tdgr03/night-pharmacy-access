@@ -1,117 +1,94 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="760" viewBox="0 0 1380 760">
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="560" viewBox="0 0 1220 560">
   <defs>
     <style>
-      text { font-family: Segoe UI, Arial, Helvetica, sans-serif; fill: #1C2833; }
-      .title { font-size: 20px; font-weight: 700; fill: #1B3A57; }
-      .subtitle { font-size: 12.5px; fill: #566573; }
-      .tbl-hdr { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
-      .tbl-attr { font-size: 11.5px; fill: #1C2833; }
-      .tbl-key { font-size: 10.5px; font-weight: 700; fill: #1B3A57; }
-      .tbl-type { font-size: 11px; fill: #566573; }
-      .rel-lbl { font-size: 11px; font-weight: 600; fill: #1B3A57; }
-      .card-lbl { font-size: 10.5px; font-weight: 700; fill: #2E6B9E; }
-      .note-hdr { font-size: 12px; font-weight: 700; fill: #1B3A57; }
-      .note-txt { font-size: 11px; fill: #566573; }
-      .uc-txt { font-size: 11.5px; font-weight: 600; fill: #1C2833; }
-      .actor-txt { font-size: 12px; font-weight: 700; fill: #1B3A57; }
-      .stereo { font-size: 10.5px; font-style: italic; fill: #2E6B9E; }
-      .st-hdr { font-size: 13px; font-weight: 700; fill: #1B3A57; }
-      .st-sub { font-size: 10.5px; fill: #566573; }
-      .tr-lbl { font-size: 11px; font-weight: 600; fill: #1C2833; }
-      .seq-hdr { font-size: 12.5px; font-weight: 700; fill: #1B3A57; }
-      .seq-msg { font-size: 11px; fill: #1C2833; }
-      .seq-guard { font-size: 11px; font-weight: 700; fill: #1B3A57; }
+      text { font-family: Helvetica, Arial, sans-serif; fill: #000000; }
+      .diag-title { font-size: 16px; font-weight: 700; text-decoration: underline; }
+      .tbl-hdr { font-size: 12px; font-weight: 700; }
+      .tbl-txt { font-size: 11.5px; }
+      .tbl-key { font-size: 11px; font-weight: 700; }
+      .lbl { font-size: 11px; }
+      .lbl-b { font-size: 11px; font-weight: 700; }
+      .box-hdr { font-size: 12px; font-weight: 700; }
+      .box-sub { font-size: 11px; }
     </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3A57"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
     </marker>
-    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#2E6B9E" stroke-width="1.6"/>
+    <marker id="open-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.3"/>
     </marker>
-    <marker id="open-arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1B3A57" stroke-width="1.6"/>
-    </marker>
-    
   </defs>
-  <rect x="0" y="0" width="1380" height="760" fill="#FFFFFF"/>
-  <text x="45" y="38" class="title">State-Machine Diagram: DutyShift Status</text>
-  <text x="45" y="58" class="subtitle">Allowed states, events, and conditions for a night-duty shift record (duty_shift.status)</text>
-  <circle cx="75" cy="195" r="12" fill="#1B3A57"/>
-  <circle cx="1252" cy="348" r="14" fill="#FFFFFF" stroke="#1B3A57" stroke-width="2"/>
-  <circle cx="1252" cy="348" r="8" fill="#1B3A57"/>
-  <line x1="87" y1="195" x2="143" y2="195" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="112" y="180" text-anchor="middle" class="tr-lbl">createShift</text>
-  <line x1="345" y1="195" x2="473" y2="195" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="410" y="172" text-anchor="middle" class="tr-lbl">publishSchedule</text>
-  <text x="410" y="187" text-anchor="middle" class="tr-lbl">[verified = true]</text>
-  <line x1="695" y1="195" x2="843" y2="195" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="770" y="172" text-anchor="middle" class="tr-lbl">startTimeReached</text>
-  <text x="770" y="187" text-anchor="middle" class="tr-lbl">[time = 19:00]</text>
-  <line x1="1065" y1="195" x2="1168" y2="195" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="1117" y="172" text-anchor="middle" class="tr-lbl">endTimeReached</text>
-  <text x="1117" y="187" text-anchor="middle" class="tr-lbl">[time = 08:30]</text>
-  <line x1="1252" y1="241" x2="1252" y2="332" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="1290" y="292" text-anchor="middle" class="tr-lbl">archive</text>
-  <line x1="1252" y1="455" x2="1252" y2="364" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="1290" y="415" text-anchor="middle" class="tr-lbl">archive</text>
-  <line x1="545" y1="241" x2="545" y2="453" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="445" y="345" text-anchor="middle" class="tr-lbl">approveShiftChange /</text>
-  <text x="445" y="360" text-anchor="middle" class="tr-lbl">assignReplacement</text>
-  <line x1="625" y1="455" x2="625" y2="243" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="695" y="345" text-anchor="middle" class="tr-lbl">republishShift</text>
-  <text x="695" y="360" text-anchor="middle" class="tr-lbl">[verified = true]</text>
-  <polyline points="585,145 585,96 1358,96 1358,503 1337,503" fill="none" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="955" y="88" text-anchor="middle" class="tr-lbl">cancelShift [noReplacement]</text>
-  <line x1="910" y1="241" x2="910" y2="453" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="825" y="345" text-anchor="middle" class="tr-lbl">citizenReportsClosed</text>
-  <text x="825" y="360" text-anchor="middle" class="tr-lbl">[openReports &gt;= 1]</text>
-  <line x1="1000" y1="455" x2="1000" y2="243" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="1085" y="352" text-anchor="middle" class="tr-lbl">chamberConfirmsOpen</text>
-  <line x1="845" y1="503" x2="697" y2="503" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="771" y="490" text-anchor="middle" class="tr-lbl">chamberAssignsBackup</text>
-  <line x1="1065" y1="503" x2="1168" y2="503" stroke="#1B3A57" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="1117" y="478" text-anchor="middle" class="tr-lbl">chamberConfirms</text>
-  <text x="1117" y="493" text-anchor="middle" class="tr-lbl">Closed</text>
-  <rect x="145" y="145" width="200" height="96" rx="14" fill="#EAF2F8" stroke="#2E6B9E" stroke-width="2"/>
-  <text x="245" y="169" text-anchor="middle" class="st-hdr">Planned</text>
-  <line x1="145" y1="179" x2="345" y2="179" stroke="#2E6B9E" stroke-width="1.2"/>
-  <text x="157" y="197" class="st-sub">entry / verification='Unverified'</text>
-  <text x="157" y="213" class="st-sub">do / draft roster by Chamber</text>
-  <rect x="475" y="145" width="220" height="96" rx="14" fill="#EAF2F8" stroke="#2E6B9E" stroke-width="2"/>
-  <text x="585" y="169" text-anchor="middle" class="st-hdr">Published</text>
-  <line x1="475" y1="179" x2="695" y2="179" stroke="#2E6B9E" stroke-width="1.2"/>
-  <text x="487" y="197" class="st-sub">entry / lock official schedule</text>
-  <text x="487" y="213" class="st-sub">do / visible for upcoming night</text>
-  <rect x="845" y="145" width="220" height="96" rx="14" fill="#E8F6F3" stroke="#1F7A6E" stroke-width="2"/>
-  <text x="955" y="169" text-anchor="middle" class="st-hdr">Active</text>
-  <line x1="845" y1="179" x2="1065" y2="179" stroke="#1F7A6E" stroke-width="1.2"/>
-  <text x="857" y="197" class="st-sub">entry / expose to citizen search</text>
-  <text x="857" y="213" class="st-sub">do / serve night shift (19:00–08:30)</text>
-  <rect x="1170" y="145" width="165" height="96" rx="14" fill="#EAFAF1" stroke="#1E8449" stroke-width="2"/>
-  <text x="1252" y="169" text-anchor="middle" class="st-hdr">Completed</text>
-  <line x1="1170" y1="179" x2="1335" y2="179" stroke="#1E8449" stroke-width="1.2"/>
-  <text x="1182" y="197" class="st-sub">entry / close shift</text>
-  <text x="1182" y="213" class="st-sub">do / keep for 30-day load</text>
-  <rect x="475" y="455" width="220" height="96" rx="14" fill="#FEF5E7" stroke="#B9770E" stroke-width="2"/>
-  <text x="585" y="479" text-anchor="middle" class="st-hdr">Reassigned</text>
-  <line x1="475" y1="489" x2="695" y2="489" stroke="#B9770E" stroke-width="1.2"/>
-  <text x="487" y="507" class="st-sub">entry / link replacement pharmacy</text>
-  <text x="487" y="523" class="st-sub">do / await Chamber republish</text>
-  <rect x="845" y="455" width="220" height="96" rx="14" fill="#FEF5E7" stroke="#B9770E" stroke-width="2"/>
-  <text x="955" y="479" text-anchor="middle" class="st-hdr">UnderReview</text>
-  <line x1="845" y1="489" x2="1065" y2="489" stroke="#B9770E" stroke-width="1.2"/>
-  <text x="857" y="507" class="st-sub">entry / exclude from guaranteed</text>
-  <text x="857" y="523" class="st-sub">do / Chamber verifies status</text>
-  <rect x="1170" y="455" width="165" height="96" rx="14" fill="#FDEDEC" stroke="#A93226" stroke-width="2"/>
-  <text x="1252" y="479" text-anchor="middle" class="st-hdr">Cancelled</text>
-  <line x1="1170" y1="489" x2="1335" y2="489" stroke="#A93226" stroke-width="1.2"/>
-  <text x="1182" y="507" class="st-sub">entry / hide from search</text>
-  <text x="1182" y="523" class="st-sub">do / exclude from load</text>
-  <rect x="45" y="615" width="1290" height="105" rx="6" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1.3"/>
-  <text x="65" y="640" class="note-hdr">Status Rules (NFR-04 &amp; NFR-08)</text>
-  <text x="65" y="662" class="note-txt">• Only shifts in Active state with verification_status = 'Verified' are shown as confirmed open pharmacies in citizen searches (UC-01).</text>
-  <text x="65" y="678" class="note-txt">• If a citizen sends a 'closed' report (UC-02), an Active shift moves to UnderReview right away so other users are not sent there.</text>
-  <text x="65" y="694" class="note-txt">• Reassigned shifts go back to Published only after the Ankara Chamber of Pharmacists verifies the replacement record.</text>
-  <text x="65" y="710" class="note-txt">• Completed and Cancelled are end states; Completed shifts stay in duty_shift for the 30-day duty balance check (UC-07).</text>
+  <rect x="0" y="0" width="1220" height="560" fill="#FFFFFF"/>
+  <text x="35" y="34" class="diag-title">State Machine Diagram (DutyShift)</text>
+  <circle cx="58" cy="155" r="11" fill="#000000"/>
+  <circle cx="1105" cy="296" r="12" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <circle cx="1105" cy="296" r="7" fill="#000000"/>
+  <line x1="69" y1="155" x2="118" y2="155" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="92" y="143" text-anchor="middle" class="lbl">create</text>
+  <line x1="305" y1="155" x2="413" y2="155" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="359" y="134" text-anchor="middle" class="lbl">publish</text>
+  <text x="359" y="148" text-anchor="middle" class="lbl">[verified = true]</text>
+  <line x1="610" y1="155" x2="733" y2="155" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="671" y="134" text-anchor="middle" class="lbl">startTime</text>
+  <text x="671" y="148" text-anchor="middle" class="lbl">[19:00]</text>
+  <line x1="935" y1="155" x2="1033" y2="155" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="984" y="134" text-anchor="middle" class="lbl">endTime</text>
+  <text x="984" y="148" text-anchor="middle" class="lbl">[08:30]</text>
+  <line x1="1105" y1="197" x2="1105" y2="282" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="1134" y="245" text-anchor="middle" class="lbl">archive</text>
+  <line x1="1105" y1="395" x2="1105" y2="310" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="1134" y="358" text-anchor="middle" class="lbl">archive</text>
+  <line x1="475" y1="197" x2="475" y2="393" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="412" y="290" text-anchor="middle" class="lbl">approveChange /</text>
+  <text x="412" y="304" text-anchor="middle" class="lbl">setReplacement</text>
+  <line x1="550" y1="395" x2="550" y2="199" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="612" y="290" text-anchor="middle" class="lbl">republish</text>
+  <text x="612" y="304" text-anchor="middle" class="lbl">[verified = true]</text>
+  <polyline points="512,115 512,72 1198,72 1198,436 1177,436" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="850" y="64" text-anchor="middle" class="lbl">cancelShift [noReplacement]</text>
+  <line x1="795" y1="197" x2="795" y2="393" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="728" y="290" text-anchor="middle" class="lbl">citizenReportClosed</text>
+  <text x="728" y="304" text-anchor="middle" class="lbl">[openReports &gt;= 1]</text>
+  <line x1="875" y1="395" x2="875" y2="199" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="948" y="296" text-anchor="middle" class="lbl">chamberConfirmsOpen</text>
+  <line x1="735" y1="436" x2="612" y2="436" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="673" y="425" text-anchor="middle" class="lbl">assignBackup</text>
+  <line x1="935" y1="436" x2="1033" y2="436" stroke="#000000" stroke-width="1.3" marker-end="url(#arr)"/>
+  <text x="984" y="425" text-anchor="middle" class="lbl">confirmClosed</text>
+  <rect x="120" y="115" width="185" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="212" y="136" text-anchor="middle" class="box-hdr">Planned</text>
+  <line x1="120" y1="144" x2="305" y2="144" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="130" y="161" class="box-sub">entry / verification='Unverified'</text>
+  <text x="130" y="176" class="box-sub">do / draft schedule</text>
+  <rect x="415" y="115" width="195" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="512" y="136" text-anchor="middle" class="box-hdr">Published</text>
+  <line x1="415" y1="144" x2="610" y2="144" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="425" y="161" class="box-sub">entry / lock official list</text>
+  <text x="425" y="176" class="box-sub">do / wait for shift start</text>
+  <rect x="735" y="115" width="200" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="835" y="136" text-anchor="middle" class="box-hdr">Active</text>
+  <line x1="735" y1="144" x2="935" y2="144" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="745" y="161" class="box-sub">entry / show in search</text>
+  <text x="745" y="176" class="box-sub">do / open 19:00-08:30</text>
+  <rect x="1035" y="115" width="140" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="1105" y="136" text-anchor="middle" class="box-hdr">Completed</text>
+  <line x1="1035" y1="144" x2="1175" y2="144" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="1045" y="161" class="box-sub">entry / close shift</text>
+  <text x="1045" y="176" class="box-sub">do / keep for 30d count</text>
+  <rect x="415" y="395" width="195" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="512" y="416" text-anchor="middle" class="box-hdr">Reassigned</text>
+  <line x1="415" y1="424" x2="610" y2="424" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="425" y="441" class="box-sub">entry / set backup pharmacy</text>
+  <text x="425" y="456" class="box-sub">do / wait to republish</text>
+  <rect x="735" y="395" width="200" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="835" y="416" text-anchor="middle" class="box-hdr">UnderReview</text>
+  <line x1="735" y1="424" x2="935" y2="424" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="745" y="441" class="box-sub">entry / hide from results</text>
+  <text x="745" y="456" class="box-sub">do / Chamber checks</text>
+  <rect x="1035" y="395" width="140" height="82" rx="10" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <text x="1105" y="416" text-anchor="middle" class="box-hdr">Cancelled</text>
+  <line x1="1035" y1="424" x2="1175" y2="424" stroke="#6C8EBF" stroke-width="1.1"/>
+  <text x="1045" y="441" class="box-sub">entry / hide from search</text>
+  <text x="1045" y="456" class="box-sub">do / exclude from load</text>
 </svg>

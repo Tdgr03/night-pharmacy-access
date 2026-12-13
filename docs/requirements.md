@@ -1,234 +1,226 @@
-# Requirements Specification (Requirements – I & II)
+# Requirements (Requirements - I and II)
 
-**Project:** Night Pharmacy Access – GIS-Based Night-Time Access to Pharmacies in Ankara
-**Course:** GMT 352 Geographical Information Systems · Hacettepe University
-**Author:** Talha Doğru (2220674012)
-
----
-
-## 1. Mini-World Description
-
-The system models night-time access to community pharmacies across **Çankaya** and **Yenimahalle** districts in Ankara. These two districts together cover dense inner-city neighbourhoods as well as peripheral areas such as Beytepe, allowing core-periphery differences to be observed.
-
-On any given night between **19:00 and 08:30**, only a small subset of pharmacies in the study area operate as on-duty pharmacies (*nöbetçi eczane*). The list rotates daily under the authority of the Ankara Chamber of Pharmacists. The mini-world captures five core spatial and operational aspects:
-
-1. **Pharmacies and their rotating duty shifts:** Each pharmacy has a fixed location (point geometry), name, address, and district. Over time, a pharmacy is assigned multiple night-duty shifts (`duty_shift`). Each shift records the date, start and end timestamps, lifecycle status, data source, and verification status.
-2. **Population demand:** Residential population from WorldPop (100 m raster) is aggregated into a uniform **500 m hexagonal grid** (`population_cell`). Each cell stores its district and estimated population count.
-3. **Public transport links:** EGO bus stops (`bus_stop`) are linked to nearby pharmacies through a many-to-many relation (`pharmacy_bus_stop`) storing walking distance, so transit reachability can be evaluated without recomputing distances on every query.
-4. **Road network distance:** Nearest-pharmacy search and 2 km access catchments use road-network distance (via OpenStreetMap roads and `pgRouting`), rather than straight-line distance alone.
-5. **Citizen queries and feedback:** When a citizen searches for a nearby on-duty pharmacy, their location is snapped to the containing 500 m `population_cell` before logging (`access_query`). No user ID, exact GPS coordinate, illness, or medicine name is stored. Citizens may also submit categorised feedback (`feedback`, e.g., "closed", "wrong location") tied to a specific `duty_shift`, which flags the shift for review.
-
-**Temporal scope:** One sample week (7 consecutive nights) is used for night-by-night spatial accessibility mapping, while a 30-day duty schedule is stored to evaluate monthly duty-load balance across pharmacies.
-
-**Out of scope:** Prescriptions, medicine stock availability, hospital emergency rooms, real-time traffic conditions, and live bus arrival times.
-
-**Modelling note on districts:** `district` is stored as a constrained text attribute on `pharmacy` and `population_cell` rather than a separate `district` table. The study area contains only two districts (and Ankara as a whole has 25), whereas the project specification requires at least 200 rows in every table.
+**Project:** Night Pharmacy Access - GIS Project for Ankara
+**Course:** GMT 352 Geographical Information Systems | Hacettepe University
+**Student:** Talha Doğru (2220674012)
 
 ---
 
-## 2. Stakeholders (Actors) and System Usage
+## 1. Mini-World
 
-| Stakeholder (Actor) | Role in the Mini-World | How the System Serves Them |
+The system covers night-time access to pharmacies in **Çankaya** and **Yenimahalle** districts of Ankara. These two districts have both crowded central neighborhoods and outer areas like Beytepe, so we can compare access in the center and at the edge of the city.
+
+Every night between **19:00 and 08:30**, only a small group of pharmacies are on duty (*nöbetçi eczane*). The list changes daily and is managed by the Ankara Chamber of Pharmacists. The system models five main parts of this mini-world:
+
+1. **Pharmacies and night shifts:** Each pharmacy has a fixed point location, name, address, phone, and district. Over time, a pharmacy gets many night shifts (`duty_shift`). Each shift stores the date, start and end time, current status, data source, and verification status.
+2. **Population grid:** WorldPop 100 m population data is summed into **500 m hexagonal cells** (`population_cell`). Each cell stores its district and estimated population.
+3. **Bus stops:** EGO bus stops (`bus_stop`) are linked to nearby pharmacies using a many-to-many table (`pharmacy_bus_stop`) that keeps the walking distance. This makes it easy to check public transport access.
+4. **Road network:** Nearest-pharmacy searches and 2 km coverage areas use road network distance (from OpenStreetMap and `pgRouting`) instead of only straight-line distance.
+5. **User queries and feedback:** When a citizen searches for an open pharmacy, the location is matched to a 500 m `population_cell` before saving (`access_query`). No name, user ID, exact coordinate, illness, or medicine is saved. Citizens can also send simple feedback (`feedback`, such as "closed" or "wrong location") for a duty shift so it can be checked.
+
+**Time window:** 7 nights (1 week) are used for night-by-night access maps, and 30 days of shifts are kept to check monthly duty balance across pharmacies.
+
+**Out of scope:** Prescriptions, medicine stock, hospital emergency departments, live traffic, and live bus times.
+
+**Note about districts:** `district` is kept as a text column inside `pharmacy` and `population_cell` instead of making a separate `district` table. There are only 2 districts in our study area (and 25 in all of Ankara), while the project rules ask for at least 200 rows in every table.
+
+---
+
+## 2. Stakeholders (Actors) and How They Use the System
+
+| Stakeholder (Actor) | Role | How the system serves them |
 |---|---|---|
-| **Citizen** (patient, parent, elderly resident, student) | Needs medicine between 19:00 and 08:30, often without a private car. | Searches for the 3 nearest verified on-duty pharmacies with road-network distances and nearby EGO bus stops; reports a pharmacy that was found closed or had incorrect details. |
-| **Pharmacist** | Operates a community pharmacy and takes assigned night shifts. | Checks their upcoming and past duty shifts; submits a shift-change request when unable to cover a scheduled night. |
-| **Ankara Chamber of Pharmacists** (*Ankara Eczacı Odası*) | Legally responsible for setting and publishing the night-duty roster. | Enters, verifies, publishes, reassigns, or cancels duty shifts; reviews citizen "closed" reports and pharmacist change requests; checks whether monthly duty loads are balanced across pharmacies. |
-| **Provincial Health Directorate** (*Ankara İl Sağlık Müdürlüğü*) | Monitors local access to essential health services and SDG 3.8 progress. | Generates night-by-night and district-level accessibility reports, identifies underserved 500 m cells and affected population counts, and tracks the local night-time access indicator. |
-| **EGO Transit Authority** (*EGO Genel Müdürlüğü*) | Plans and operates municipal bus routes and stops in Ankara. | Evaluates which on-duty pharmacies lack a bus stop within 300 m walking distance to spot public-transport gaps during night hours (SDG 11.2.1). |
+| **Citizen** (patient, parent, elderly person, student) | Needs medicine between 19:00 and 08:30, often without a car. | Finds the 3 closest open and verified on-duty pharmacies with road distances and nearby EGO bus stops. Can also report a pharmacy that was closed or had wrong info. |
+| **Pharmacist** | Runs a pharmacy and takes assigned night shifts. | Checks their own upcoming and past duty shifts, and asks for a shift change if they cannot work that night. |
+| **Ankara Chamber of Pharmacists** (*Ankara Eczacı Odası*) | Sets and publishes the official night-duty list. | Enters, verifies, publishes, changes, or cancels duty shifts. Reviews shift-change requests and citizen "closed" reports. Checks if monthly shifts are spread fairly. |
+| **Provincial Health Directorate** (*Ankara İl Sağlık Müdürlüğü*) | Tracks access to health services and SDG 3.8 indicators. | Gets night-by-night and district-level access reports, sees which 500 m cells are left outside 2 km, and checks how many people live there. |
+| **EGO Transit Authority** (*EGO Genel Müdürlüğü*) | Plans and runs municipal bus routes and stops. | Sees which on-duty pharmacies do not have a bus stop within 300 m, to help improve night bus coverage (SDG 11.2.1). |
 
 ---
 
-## 3. Requirements – I (Functional and Non-Functional)
+## 3. Requirements - I (Functional and Non-Functional)
 
 ### 3.1 Functional Requirements
 
-| ID | Requirement | Primary Actor(s) |
+| ID | Requirement | Main Actor(s) |
 |---|---|---|
-| **FR-01** | The system shall store community pharmacies with a unique ID, name, street address, district (`Çankaya` or `Yenimahalle`), phone number, and point geometry. | Chamber of Pharmacists |
-| **FR-02** | The system shall store night-duty shifts linked to a pharmacy, including shift date, start and end timestamps, lifecycle status, data source, and verification status. | Chamber of Pharmacists |
-| **FR-03** | For any given location and timestamp, the system shall return only duty shifts whose status is `Active` and whose verification status is `Verified`. | Citizen |
-| **FR-04** | The system shall identify the 3 nearest active, verified on-duty pharmacies to a query location using road-network distance (KNN candidate filter followed by `pgRouting` shortest path). | Citizen |
-| **FR-05** | For each recommended on-duty pharmacy, the system shall list EGO bus stops located within 300 m walking distance along with route information. | Citizen, EGO |
-| **FR-06** | The system shall determine, for a selected night, which 500 m population cells lie outside a 2 km road-network distance from all active on-duty pharmacies and sum their population. | Provincial Health Directorate |
-| **FR-07** | The system shall calculate the local SDG 3.8 indicator — the percentage of district population within 2 km network distance of at least one active on-duty pharmacy — per district and per night. | Provincial Health Directorate |
-| **FR-08** | The system shall compute the number of shifts assigned to each pharmacy over a selected date range (e.g., 30 days) to evaluate duty-load balance. | Chamber of Pharmacists |
-| **FR-09** | The system shall identify active on-duty pharmacies that have no EGO bus stop within 300 m. | EGO Transit Authority |
-| **FR-10** | The system shall allow citizens to submit categorised feedback (`closed`, `wrong_location`, `outdated_info`) tied to a specific duty shift, and track each report's review status (`open`, `investigating`, `resolved`, `dismissed`). | Citizen, Chamber of Pharmacists |
-| **FR-11** | When a citizen submits a `closed` report for an active shift, the system shall transition that shift to `UnderReview` until the Chamber confirms whether it is open, reassigned, or cancelled. | Chamber of Pharmacists |
-| **FR-12** | The system shall allow pharmacists to view their assigned shifts and submit a shift-change request for Chamber approval. | Pharmacist, Chamber of Pharmacists |
+| **FR-01** | The system must store pharmacies with an ID, name, address, district (`Çankaya` or `Yenimahalle`), phone number, and point geometry. | Chamber of Pharmacists |
+| **FR-02** | The system must store duty shifts linked to a pharmacy, with date, start time, end time, status, source, and verification status. | Chamber of Pharmacists |
+| **FR-03** | For a given location and time, the system must return only shifts that are `Active` and `Verified`. | Citizen |
+| **FR-04** | The system must find the 3 nearest active, verified on-duty pharmacies using road network distance (KNN filter first, then `pgRouting` shortest path). | Citizen |
+| **FR-05** | For each recommended pharmacy, the system must list EGO bus stops within 300 m walking distance and their bus route codes. | Citizen, EGO |
+| **FR-06** | For any selected night, the system must find all 500 m population cells farther than 2 km (road distance) from active pharmacies and sum their total population. | Provincial Health Directorate |
+| **FR-07** | The system must calculate the local SDG 3.8 indicator (percentage of district population within 2 km road distance of an active on-duty pharmacy) for each district and night. | Provincial Health Directorate |
+| **FR-08** | The system must count how many shifts each pharmacy worked in a chosen date range (for example 30 days) to check duty balance. | Chamber of Pharmacists |
+| **FR-09** | The system must list active on-duty pharmacies that have no EGO bus stop within 300 m. | EGO Transit Authority |
+| **FR-10** | The system must let citizens send feedback (`closed`, `wrong_location`, `outdated_info`) for a duty shift and track its review status (`open`, `investigating`, `resolved`, `dismissed`). | Citizen, Chamber of Pharmacists |
+| **FR-11** | When a citizen sends a `closed` report for an active shift, the system must change that shift's status to `UnderReview` until the Chamber checks it. | Chamber of Pharmacists |
+| **FR-12** | The system must let pharmacists view their own shifts and send a shift-change request to the Chamber. | Pharmacist, Chamber of Pharmacists |
 
 ### 3.2 Non-Functional Requirements
 
-| ID | Category | Requirement |
+| ID | Area | Requirement |
 |---|---|---|
-| **NFR-01** | Spatial Reference | All vector geometries shall be stored in PostgreSQL/PostGIS using WGS 84 (`EPSG:4326`), and metric distance/buffer operations shall use a projected CRS suitable for Ankara (`EPSG:32636`, WGS 84 / UTM zone 36N). |
-| **NFR-02** | Privacy (KVKK 6698) | The system shall not store personal identifiers, user accounts for citizens, exact citizen GPS coordinates, illness details, medicines, or prescriptions. Logged access queries shall store only the anonymised 500 m `cell_id`. |
-| **NFR-03** | Safety & Legal Notice | Every citizen-facing query output shall state that the system displays (and does not replace) the official Ankara Chamber of Pharmacists list, and shall show a reminder to call **112** in an emergency. |
-| **NFR-04** | Lifecycle Integrity | Every `duty_shift` record shall hold exactly one of seven permitted states: `Planned`, `Published`, `Active`, `UnderReview`, `Reassigned`, `Cancelled`, or `Completed`, with `end_time > start_time`. |
-| **NFR-05** | Data Volume & Provenance | Every main database table shall contain at least 200 rows. Each table mixing real and generated data shall include a provenance flag (`is_synthetic` or `source`) so real-world findings remain distinguishable from synthetic test records. |
-| **NFR-06** | Performance & Indexing | All geometry columns shall have PostGIS GiST spatial indexes, and foreign-key columns used in nightly filters (`shift_date`, `status`, `district`) shall have B-tree indexes so spatial queries remain fast and reproducible. |
-| **NFR-07** | Licensing & Attribution | Source, collection date, licence (OSM ODbL, WorldPop CC BY 4.0, course EGO dataset), and preprocessing steps shall be documented for every dataset. No automated scraping of news or chamber websites shall be used. |
-| **NFR-08** | Verification Rule | Unverified, cancelled, or `UnderReview` duty shifts shall never be returned as confirmed open pharmacies in citizen search results. |
+| **NFR-01** | Coordinate System | All spatial data is stored in PostgreSQL/PostGIS in WGS 84 (`EPSG:4326`). Distance and buffer calculations in meters use `EPSG:32636` (WGS 84 / UTM zone 36N) for Ankara. |
+| **NFR-02** | Privacy (KVKK 6698) | The system must not save citizen names, accounts, exact GPS coordinates, illnesses, medicines, or prescriptions. Saved queries store only the 500 m `cell_id`. |
+| **NFR-03** | Legal & Safety Notice | Every citizen search result must show a note saying the list does not replace the official Chamber list, plus a warning to call **112** in an emergency. |
+| **NFR-04** | Shift Status Rules | Each `duty_shift` must have one of 7 states: `Planned`, `Published`, `Active`, `UnderReview`, `Reassigned`, `Cancelled`, or `Completed`, and `end_time` must be after `start_time`. |
+| **NFR-05** | Row Count & Data Source | Every main table must have at least 200 rows. Tables that mix real and generated rows must have an `is_synthetic` (or `source`) column so real data can be separated during analysis. |
+| **NFR-06** | Spatial Indexes | All geometry columns must have GiST indexes, and frequently filtered columns (`shift_date`, `status`, `district`) must have normal B-tree indexes so queries stay fast. |
+| **NFR-07** | Data Licenses | Source, date, and license (OSM ODbL, WorldPop CC BY 4.0, course EGO data) must be written down for every dataset. No automated website scraping is allowed. |
+| **NFR-08** | Verification Rule | Shifts that are `Unverified`, `Cancelled`, or `UnderReview` must never be shown as confirmed open pharmacies in citizen search results. |
 
 ---
 
-## 4. Requirements – II (Detailed Use-Case Specifications)
+## 4. Requirements - II (Use-Case Details)
 
-### 4.1 Use-Case Summary
+### 4.1 Overview of Use Cases
 
-| ID | Use Case | Primary Actor | Secondary Actor(s) | Related FR / NFR |
+| ID | Use Case | Main Actor | Other Actor(s) | Related Requirements |
 |---|---|---|---|---|
-| **UC-01** | Find Nearest On-Duty Pharmacies | Citizen | — | FR-03, FR-04, FR-05, NFR-01, NFR-02, NFR-03, NFR-08 |
+| **UC-01** | Find Nearest On-Duty Pharmacies | Citizen | - | FR-03, FR-04, FR-05, NFR-01, NFR-02, NFR-03, NFR-08 |
 | **UC-02** | Report Pharmacy Issue | Citizen | Chamber of Pharmacists | FR-10, FR-11, NFR-02 |
-| **UC-03** | View Own Duty Schedule | Pharmacist | — | FR-02, FR-12 |
+| **UC-03** | View Own Duty Schedule | Pharmacist | - | FR-02, FR-12 |
 | **UC-04** | Request Shift Change | Pharmacist | Chamber of Pharmacists | FR-12, NFR-04 |
-| **UC-05** | Manage and Verify Duty Schedule | Chamber of Pharmacists | — | FR-01, FR-02, NFR-04, NFR-08 |
-| **UC-06** | Review Shift Changes and Feedback | Chamber of Pharmacists | Pharmacist | FR-10, FR-11, FR-12, NFR-04 |
-| **UC-07** | Check Duty Load Balance | Chamber of Pharmacists | — | FR-08, NFR-05 |
-| **UC-08** | Generate Night Access and SDG Report | Provincial Health Directorate | — | FR-06, FR-07, NFR-01, NFR-05 |
-| **UC-09** | Evaluate Bus Stop Coverage | EGO Transit Authority | — | FR-05, FR-09, NFR-01 |
+| **UC-05** | Manage Duty Schedule | Chamber of Pharmacists | - | FR-01, FR-02, NFR-04, NFR-08 |
+| **UC-06** | Review Shift Changes & Feedback | Chamber of Pharmacists | Pharmacist | FR-10, FR-11, FR-12, NFR-04 |
+| **UC-07** | Check Duty Load Balance | Chamber of Pharmacists | - | FR-08, NFR-05 |
+| **UC-08** | Generate Night Access & SDG Report | Provincial Health Directorate | - | FR-06, FR-07, NFR-01, NFR-05 |
+| **UC-09** | Evaluate Bus Stop Coverage | EGO Transit Authority | - | FR-05, FR-09, NFR-01 |
 
----
-
-### 4.2 Detailed Use-Case Descriptions
+### 4.2 Detailed Use Cases
 
 #### UC-01: Find Nearest On-Duty Pharmacies
-- **Primary Actor:** Citizen
-- **Goal:** Find the 3 closest open, verified on-duty pharmacies tonight along with network distances and nearby bus stops.
-- **Preconditions:** Active verified duty shifts exist for the current night; OSM road network (`pgRouting`) and EGO bus stops are loaded.
-- **Trigger:** Citizen submits their location (or selects a neighbourhood) and current time.
-- **Main Success Flow:**
-  1. Citizen enters or shares a location inside Çankaya or Yenimahalle.
-  2. System passes the location to the privacy filter, maps it to the containing 500 m `population_cell` (`cell_id`), and discards the raw coordinate from storage.
-  3. System queries `duty_shift` joined with `pharmacy` for records where `status = 'Active'`, `verification_status = 'Verified'`, and `now() BETWEEN start_time AND end_time`.
-  4. System uses a PostGIS KNN index operator (`<->`) to shortlist nearby candidate pharmacies, then computes road-network distances via `pgRouting`.
-  5. System selects the 3 closest pharmacies and retrieves linked EGO bus stops within 300 m from `pharmacy_bus_stop`.
-  6. System inserts an anonymised record into `access_query` (`cell_id`, `query_time`, `recommended_pharmacy_id`, `network_distance_m`).
-  7. System displays the 3 pharmacies, their addresses, network distances, nearby bus stops, the official-list confirmation notice, and the **112** emergency reminder.
-- **Alternative / Exception Flows:**
-  - *A1 (No active pharmacy within 2 km):* System still returns the nearest active pharmacy outside 2 km, flags the result as outside the 2 km threshold, logs the anonymised query, and highlights the 112 notice.
-  - *A2 (Location outside study area):* System informs the user that only Çankaya and Yenimahalle are covered and directs them to the official Ankara Chamber of Pharmacists directory.
-  - *A3 (Shift under review):* Any shift currently in `UnderReview` state is excluded from guaranteed results (NFR-08).
-- **Postconditions:** An anonymised `access_query` row is saved; citizen sees verified pharmacy and transit options.
+- **Actor:** Citizen
+- **Goal:** Find the 3 closest open, verified on-duty pharmacies tonight with road distances and nearby bus stops.
+- **Preconditions:** Active verified shifts for tonight, OSM road network, and EGO bus stops are in the database.
+- **Main Steps:**
+  1. Citizen enters or shares a location in Çankaya or Yenimahalle.
+  2. The privacy filter finds which 500 m `population_cell` contains the point (`cell_id`) and drops the exact coordinate.
+  3. The database finds `duty_shift` records joined with `pharmacy` where `status = 'Active'`, `verification_status = 'Verified'`, and the current time is between `start_time` and `end_time`.
+  4. PostGIS KNN (`<->`) picks nearby candidates, and `pgRouting` calculates road network distances.
+  5. The system selects the 3 closest pharmacies and gets EGO bus stops within 300 m from `pharmacy_bus_stop`.
+  6. An anonymous row is saved into `access_query` (`cell_id`, `query_time`, `recommended_pharmacy_id`, `network_distance_m`, `within_2km`).
+  7. The system shows the 3 pharmacies, distances, nearby bus stops, the official-list note, and the **112** emergency reminder.
+- **Alternative Cases:**
+  - *No active pharmacy within 2 km:* The system still shows the nearest open pharmacy outside 2 km, marks `within_2km = false`, and highlights the 112 warning.
+  - *Outside study area:* The system tells the user that only Çankaya and Yenimahalle are included and points to the official Ankara Chamber of Pharmacists list.
+- **Result:** Citizen sees verified nearby pharmacies and bus stops; one anonymous query row is saved.
 
 #### UC-02: Report Pharmacy Issue
-- **Primary Actor:** Citizen
-- **Goal:** Flag an on-duty pharmacy that was found closed, had a wrong map pin, or showed outdated information.
-- **Preconditions:** Citizen has viewed an active `duty_shift` from search results.
-- **Main Success Flow:**
-  1. Citizen selects the affected duty shift and chooses a report category (`closed`, `wrong_location`, or `outdated_info`) with an optional short note (no personal or health data allowed).
-  2. System records a new row in `feedback` with `review_status = 'open'` and current timestamp.
-  3. If `report_type = 'closed'` and the shift is currently `Active`, the system changes the shift's status to `UnderReview` (FR-11).
-  4. System confirms receipt and reminds the citizen to check the next nearest pharmacy or call 112 if urgent.
-- **Alternative Flow:**
-  - *A1 (Duplicate rapid report):* System stores the report against the same `shift_id` without resetting an already `UnderReview` shift.
-- **Postconditions:** `feedback` record is stored and queued for the Chamber of Pharmacists.
+- **Actor:** Citizen
+- **Goal:** Report an on-duty pharmacy that was closed, had a wrong map location, or had outdated info.
+- **Preconditions:** Citizen is looking at an active shift from the results.
+- **Main Steps:**
+  1. Citizen picks the shift, chooses a problem type (`closed`, `wrong_location`, or `outdated_info`), and optionally adds a short note.
+  2. The system saves a row in `feedback` with `review_status = 'open'` and the current timestamp.
+  3. If the report is `closed` and the shift is `Active`, the system changes the shift status to `UnderReview`.
+  4. The system confirms the report and reminds the user to try the next nearest pharmacy or call 112 in an emergency.
+- **Result:** Feedback is stored for the Chamber to check, and a reported closed pharmacy is temporarily held from confirmed results.
 
 #### UC-03: View Own Duty Schedule & UC-04: Request Shift Change
-- **Primary Actor:** Pharmacist
-- **Goal:** Check assigned night shifts and request a swap/reassignment when necessary.
-- **Preconditions:** Pharmacist's `pharmacy_id` exists in the system.
-- **Main Success Flow:**
-  1. Pharmacist queries upcoming shifts filtered by their `pharmacy_id`.
-  2. System displays shift dates, hours, and current lifecycle state (`Planned`, `Published`, `Active`, `Completed`).
-  3. *(UC-04)* If the pharmacist cannot cover a `Published` shift, they submit a change request referencing `shift_id` and a proposed replacement pharmacy or reason.
-  4. System notifies the Chamber of Pharmacists for review; the shift remains `Published` until officially updated.
-- **Postconditions:** Pharmacist has up-to-date visibility; any change request awaits Chamber approval.
+- **Actor:** Pharmacist
+- **Goal:** See assigned shifts and ask for a change if unable to cover a night.
+- **Preconditions:** The pharmacy exists in `pharmacy`.
+- **Main Steps:**
+  1. Pharmacist filters `duty_shift` by their `pharmacy_id` to see upcoming and past nights and their status.
+  2. *(UC-04)* If they cannot work a `Published` shift, they send a change request with the `shift_id` and a replacement suggestion or reason.
+  3. The request goes to the Chamber; the shift stays `Published` until the Chamber approves a change.
+- **Result:** Pharmacist sees their schedule, and any change request waits for Chamber approval.
 
-#### UC-05: Manage and Verify Duty Schedule
-- **Primary Actor:** Ankara Chamber of Pharmacists
-- **Goal:** Enter, verify, and publish the official night-duty roster.
-- **Preconditions:** Pharmacy records exist in `pharmacy`.
-- **Main Success Flow:**
-  1. Chamber operator creates draft `duty_shift` records (`status = 'Planned'`, `verification_status = 'Unverified'`, `source = 'chamber_list'`).
-  2. Operator verifies each shift against the official list (`verification_status = 'Verified'`) and checks that no pharmacy has overlapping shifts on the same night.
-  3. Operator publishes the schedule (`status = 'Published'`).
-  4. At 19:00 on the shift date, published shifts transition to `Active`; at 08:30 the following morning, active shifts transition to `Completed`.
-- **Alternative Flow:**
-  - *A1 (Unverified record):* System prevents publishing shifts with `verification_status != 'Verified'`.
-- **Postconditions:** Verified shifts become active during duty hours and visible to citizens.
+#### UC-05: Manage Duty Schedule
+- **Actor:** Ankara Chamber of Pharmacists
+- **Goal:** Add, verify, and publish the official night-duty list.
+- **Preconditions:** Pharmacies are stored in `pharmacy`.
+- **Main Steps:**
+  1. Chamber enters new `duty_shift` rows (`status = 'Planned'`, `verification_status = 'Unverified'`).
+  2. Chamber checks the records against the official list (`verification_status = 'Verified'`) and makes sure the same pharmacy is not booked twice on the same night.
+  3. Chamber publishes the list (`status = 'Published'`).
+  4. At 19:00 the shifts become `Active`; at 08:30 the next morning they become `Completed`.
+- **Alternative Case:** Shifts that are still `Unverified` cannot be published.
+- **Result:** Verified shifts are ready for citizen queries during duty hours.
 
-#### UC-06: Review Shift Changes and Feedback
-- **Primary Actor:** Ankara Chamber of Pharmacists
-- **Goal:** Resolve pharmacist change requests and citizen "closed" reports without leaving a neighbourhood uncovered.
-- **Preconditions:** An open `feedback` entry or shift-change request exists.
-- **Main Success Flow:**
-  1. Chamber operator views all shifts in `UnderReview` state and open `feedback` rows.
-  2. Operator contacts the pharmacy to verify actual status.
-  3. Based on the check, the operator chooses one outcome:
-     - *Pharmacy is open:* Shift returns to `Active`; feedback is marked `resolved` or `dismissed`.
-     - *Replacement assigned:* Current shift moves to `Reassigned`, replacement shift is published (`Published`/`Active`), feedback is marked `resolved`.
-     - *Pharmacy closed with no replacement:* Shift moves to `Cancelled`; feedback is marked `resolved`.
-- **Postconditions:** Duty schedule reflects verified ground truth; feedback item is closed.
+#### UC-06: Review Shift Changes & Feedback
+- **Actor:** Ankara Chamber of Pharmacists
+- **Goal:** Check pharmacist change requests and citizen "closed" reports and update the schedule.
+- **Preconditions:** There is an open `feedback` entry or a shift-change request.
+- **Main Steps:**
+  1. Chamber lists shifts in `UnderReview` status and open `feedback` rows.
+  2. Chamber contacts the pharmacy to verify what happened.
+  3. Chamber updates the shift in one of three ways:
+     - *Pharmacy is actually open:* status goes back to `Active`; feedback becomes `resolved` or `dismissed`.
+     - *Backup pharmacy assigned:* status moves to `Reassigned`, replacement shift is verified and published; feedback becomes `resolved`.
+     - *Pharmacy is closed and no backup exists:* status moves to `Cancelled`; feedback becomes `resolved`.
+- **Result:** The database matches reality and the feedback ticket is closed.
 
 #### UC-07: Check Duty Load Balance
-- **Primary Actor:** Ankara Chamber of Pharmacists
-- **Goal:** Inspect how evenly night duties are distributed across pharmacies over a 30-day window.
-- **Preconditions:** At least 30 days of duty shifts are loaded in `duty_shift`.
-- **Main Success Flow:**
-  1. Chamber operator selects a date range and optional district filter (`Çankaya`, `Yenimahalle`, or both).
-  2. System counts non-cancelled shifts per pharmacy and computes minimum, maximum, mean, and standard deviation by district.
-  3. System returns the summary table (used for fair scheduling, never as a public ranking — see README Section 5).
-- **Postconditions:** Chamber can spot over- or under-scheduled pharmacies before planning next month's roster.
+- **Actor:** Ankara Chamber of Pharmacists
+- **Goal:** Check if night shifts are shared fairly across pharmacies over 30 days.
+- **Preconditions:** 30 days of shifts are loaded in `duty_shift`.
+- **Main Steps:**
+  1. Chamber picks a date range and district (`Çankaya`, `Yenimahalle`, or both).
+  2. The system counts non-cancelled shifts for each pharmacy and calculates min, max, and average shift counts per district.
+  3. The system returns a summary table to help plan next month's schedule.
+- **Result:** Over-booked or under-booked pharmacies can be spotted before making the next roster.
 
-#### UC-08: Generate Night Access and SDG Report
-- **Primary Actor:** Provincial Health Directorate
-- **Goal:** Measure underserved areas and compute the local SDG 3.8 indicator per district and per night.
-- **Preconditions:** `population_cell`, `duty_shift`, `pharmacy`, and road network data are loaded.
-- **Main Success Flow:**
-  1. Analyst selects a date range (e.g., the 7-night study week) and distance threshold (default: 2 km network distance).
-  2. For each night, the system selects all active, verified pharmacies and identifies every `population_cell` within 2 km along the road network (following Roubin et al., 2025, evaluating spatiotemporal access night by night rather than statically).
-  3. System calculates covered population, uncovered population, and the **Night-time pharmacy access rate** (`covered_pop / total_pop * 100`) per district and per night.
-  4. System lists uncovered cells ranked by population so priority gaps (e.g., peripheral areas) are visible.
-- **Postconditions:** District-by-night SDG 3.8 access report and map-ready cell table are produced.
+#### UC-08: Generate Night Access & SDG Report
+- **Actor:** Provincial Health Directorate
+- **Goal:** Find underserved areas and calculate the local SDG 3.8 indicator per district and per night.
+- **Preconditions:** `population_cell`, `duty_shift`, `pharmacy`, and road network data are ready.
+- **Main Steps:**
+  1. Analyst selects the 7-night week and the 2 km road distance threshold.
+  2. For each night, the system takes active verified pharmacies and checks which `population_cell` hexagons are within 2 km on the road network (evaluating night by night, following Roubin et al., 2025).
+  3. The system calculates covered population, uncovered population, and the **Night-time pharmacy access rate** (`covered_pop / total_pop * 100`) per district and per night.
+  4. Uncovered cells are ordered by population so the biggest gaps are easy to see.
+- **Result:** District-by-night SDG 3.8 report and a list of underserved cells.
 
 #### UC-09: Evaluate Bus Stop Coverage
-- **Primary Actor:** EGO Transit Authority
-- **Goal:** Find on-duty pharmacies that lack a nearby bus stop (300 m threshold) to support SDG 11.2.1 transit planning.
-- **Preconditions:** `pharmacy`, `duty_shift`, `bus_stop`, and `pharmacy_bus_stop` are populated.
-- **Main Success Flow:**
-  1. EGO planner selects a night or week of duty shifts and walking-distance threshold (default: 300 m).
-  2. System joins active `duty_shift` records with `pharmacy_bus_stop` and flags pharmacies with zero linked stops within 300 m.
-  3. System outputs the list of poorly connected on-duty pharmacies, their districts, and nearest stop distance.
-- **Postconditions:** EGO receives actionable locations where night-bus stop coverage is weak.
+- **Actor:** EGO Transit Authority
+- **Goal:** Find on-duty pharmacies that do not have a bus stop within 300 m (SDG 11.2.1).
+- **Preconditions:** `pharmacy`, `duty_shift`, `bus_stop`, and `pharmacy_bus_stop` are loaded.
+- **Main Steps:**
+  1. EGO planner picks a night or the full week and uses the 300 m threshold.
+  2. The system joins active `duty_shift` rows with `pharmacy_bus_stop` and finds pharmacies with zero bus stops within 300 m.
+  3. The system lists those pharmacies, their district, and the distance to the closest stop.
+- **Result:** EGO gets a clear list of on-duty pharmacies with weak bus access.
 
 ---
 
-## 5. Data Model Summary and Entity Rules
+## 5. Tables and Data Rules (Link to ER Diagram and W3)
 
-The conceptual model consists of **7 tables** (6 core entities + 1 associative entity for the many-to-many pharmacy–bus stop link). This satisfies the requirement of at least 5 entities and allows every table to hold at least 200 rows in W3.
+The database has **7 tables** (6 main entities + 1 link table for the many-to-many relationship between pharmacies and bus stops). This satisfies the "at least 5 entities" rule and lets every table hold at least 200 rows in W3.
 
-| Table / Entity | Type | Primary Key | Foreign Key(s) | Geometry (SRID 4326) | Key Constraints & Notes |
+| Table | Role | Primary Key | Foreign Key(s) | Geometry (SRID 4326) | Notes & Expected W3 Size |
 |---|---|---|---|---|---|
-| `pharmacy` | Core entity | `pharmacy_id` | — | `Point` | `district IN ('Çankaya', 'Yenimahalle')`; real OSM pharmacies (`amenity=pharmacy`), supplemented if below 200 and flagged via `is_synthetic`. |
-| `duty_shift` | Core entity | `shift_id` | `pharmacy_id` -> `pharmacy` | — | `end_time > start_time`; 7 permitted `status` values (NFR-04); `verification_status IN ('Unverified', 'Verified', 'Disputed')`; ~336+ rows across 7 nights / 30 days. |
-| `bus_stop` | Core entity | `stop_id` | — | `Point` | Real EGO bus stops in study area (hundreds of rows); stores `stop_name`, `route_codes`, `district`. |
-| `population_cell` | Core entity | `cell_id` | — | `Polygon` | 500 m hexagonal grid clipped to Çankaya & Yenimahalle; `population >= 0` aggregated from WorldPop 100 m raster (hundreds of rows). |
-| `access_query` | Core entity | `query_id` | `cell_id` -> `population_cell`<br>`recommended_pharmacy_id` -> `pharmacy` | — | Anonymised citizen query log (500 synthetic rows); stores `query_time`, `network_distance_m`, `within_2km`; zero PII. |
-| `feedback` | Core entity | `feedback_id` | `shift_id` -> `duty_shift` | — | Citizen issue reports (250 synthetic rows); `report_type IN ('closed', 'wrong_location', 'outdated_info')`, `review_status IN ('open', 'investigating', 'resolved', 'dismissed')`. |
-| `pharmacy_bus_stop` | Associative (M:N) | `(pharmacy_id, stop_id)` | `pharmacy_id` -> `pharmacy`<br>`stop_id` -> `bus_stop` | — | Precomputed pharmacy-to-stop pairs within 500 m (`walk_distance_m >= 0`); supports instant 300 m transit queries (hundreds of rows). |
+| `pharmacy` | Main entity | `pharmacy_id` | - | `Point` | `district IN ('Çankaya', 'Yenimahalle')`; real OSM pharmacies (topped up and marked `is_synthetic` if under 200). |
+| `duty_shift` | Main entity | `shift_id` | `pharmacy_id` -> `pharmacy` | - | `end_time > start_time`; 7 status values (NFR-04); `verification_status` (`Unverified`, `Verified`, `Disputed`); 336+ rows. |
+| `bus_stop` | Main entity | `stop_id` | - | `Point` | Real EGO bus stops inside Çankaya and Yenimahalle (hundreds of rows). |
+| `population_cell` | Main entity | `cell_id` | - | `Polygon` | 500 m hexagons clipped to the study area with WorldPop population >= 0 (hundreds of rows). |
+| `access_query` | Main entity | `query_id` | `cell_id` -> `population_cell`<br>`recommended_pharmacy_id` -> `pharmacy` | - | Anonymous query log (500 generated rows); no personal or health data. |
+| `feedback` | Main entity | `feedback_id` | `shift_id` -> `duty_shift` | - | Citizen reports (250 generated rows); `report_type` and `review_status` checked by constraint. |
+| `pharmacy_bus_stop` | M:N link table | `(pharmacy_id, stop_id)` | `pharmacy_id` -> `pharmacy`<br>`stop_id` -> `bus_stop` | - | Pharmacy-stop pairs within 500 m with `walk_distance_m >= 0` (hundreds of rows). |
 
-**Note on the road network:** OSM road segments (`road_edge`) will also be loaded into PostGIS in W3 for `pgRouting` shortest-path calculations. Because `road_edge` is a routing infrastructure layer rather than a business entity, it is kept separate from the conceptual ER model (and noted in the ER diagram documentation).
+**Note on roads:** OpenStreetMap road edges (`road_edge`) will also be loaded into PostGIS in W3 so `pgRouting` can compute road distances. Because it is a routing layer rather than a business entity, it is not drawn as a box in the ER diagram.
 
 ---
 
-## 6. Acceptance Criteria and Traceability Matrix
+## 6. Planned W3 Queries and Acceptance Checks
 
-| Planned W3 Query | Linked Use Case(s) | Linked Requirements | SDG / Paper Link | Acceptance Criterion |
+| Planned W3 Query | Use Case | Requirements | SDG / Paper Connection | What a correct result looks like |
 |---|---|---|---|---|
-| **Q1:** Nearest 3 active, verified on-duty pharmacies tonight (KNN + network distance) | UC-01 | FR-03, FR-04, NFR-01, NFR-08 | SDG 3.8.1; Roubin et al. (2025) time-filtered supply | Returns <= 3 rows, all `Active` & `Verified`, ordered by network distance in metres. |
-| **Q2:** Uncovered 500 m cells (> 2 km network distance) and affected population for a given night | UC-08 | FR-06, NFR-01 | SDG 3.8.1; Roubin et al. (2025) nighttime deserts | Returns uncovered cell count, cell IDs, and total affected population for the selected night. |
-| **Q3:** Local SDG indicator — % population within 2 km by district and night | UC-08 | FR-07, NFR-01, NFR-05 | SDG 3.8 / 3.8.1 & 3.b.3; core vs. periphery | Returns `district`, `shift_date`, `covered_pop`, `total_pop`, and `access_rate_pct` between 0 and 100. |
-| **Q4:** Monthly duty-load balance (shift count per pharmacy over 30 days) | UC-07 | FR-08, NFR-04 | Operational fairness (Ethics) | Excludes `Cancelled` shifts; returns shift counts per pharmacy and district summary stats. |
-| **Q5:** Active on-duty pharmacies with no EGO bus stop within 300 m | UC-09 | FR-05, FR-09, NFR-01 | SDG 11.2.1 (public transport access) | Correctly identifies pharmacies with 0 stops <= 300 m in `pharmacy_bus_stop`. |
-| **Q6 (Bonus):** Duty shifts that received `"closed"` citizen feedback and their review status | UC-02, UC-06 | FR-10, FR-11, NFR-08 | Roubin et al. (2025) verified operating hours | Lists flagged shifts, report counts, and current `duty_shift.status` / `feedback.review_status`. |
+| **Q1:** 3 nearest active, verified on-duty pharmacies tonight | UC-01 | FR-03, FR-04, NFR-01, NFR-08 | SDG 3.8.1; Roubin et al. (2025) time-filtered supply | Returns at most 3 rows, all `Active` and `Verified`, sorted by road distance in meters. |
+| **Q2:** Uncovered 500 m cells (> 2 km) and total affected population for a night | UC-08 | FR-06, NFR-01 | SDG 3.8.1; Roubin et al. (2025) night gaps | Returns uncovered cell IDs, cell count, and total population for that night. |
+| **Q3:** Local SDG indicator (% population within 2 km by district and night) | UC-08 | FR-07, NFR-01, NFR-05 | SDG 3.8 / 3.8.1 & 3.b.3; center vs. outer areas | Returns `district`, `shift_date`, `covered_pop`, `total_pop`, and `access_rate_pct` (0-100%). |
+| **Q4:** Monthly duty balance (shift count per pharmacy in 30 days) | UC-07 | FR-08, NFR-04 | Fairness (Ethics) | Ignores `Cancelled` shifts; returns shift counts per pharmacy and district averages. |
+| **Q5:** Active on-duty pharmacies with no EGO bus stop within 300 m | UC-09 | FR-05, FR-09, NFR-01 | SDG 11.2.1 (public transport) | Lists pharmacies that have 0 linked bus stops <= 300 m in `pharmacy_bus_stop`. |
+| **Q6 (Bonus):** Shifts that got "closed" reports and their review status | UC-02, UC-06 | FR-10, FR-11, NFR-08 | Roubin et al. (2025) verified hours | Shows reported shifts, number of reports, and current shift/review status. |
 
 ---
 
-## 7. Key Assumptions and Design Decisions
+## 7. Main Assumptions
 
-1. **2 km network threshold:** Chosen as an explicit analytical threshold for practical night-time reachability without a car (approx. 25–30 minutes on foot or a short taxi/bus hop); it is not claimed as an official clinical standard.
-2. **300 m bus-stop threshold:** Standard urban-planning walking radius for convenient transit access, aligning with SDG 11.2.1.
-3. **500 m hexagonal cells:** Hexagons reduce edge distortion compared to squares, fit WorldPop 100 m raster aggregation cleanly, and provide enough spatial aggregation to satisfy KVKK anonymisation (NFR-02).
-4. **Separating real and synthetic data:** Real OSM, EGO, WorldPop, and sampled chamber duty lists are used wherever available. Synthetic records added to satisfy the 200-row table rule (e.g., `access_query`, `feedback`, and extra nights of `duty_shift`) are tagged so real-data results stay transparent.
-5. **E2SFCA readiness:** Although the primary local indicator uses a 2 km catchment threshold for clarity in policy reporting, storing `population_cell` demand, active `duty_shift` supply, and road-network distances allows an E2SFCA score (as in Roubin et al., 2025) to be derived from the same schema without changing any tables.
+1. **2 km road distance:** Used as a practical night access limit for someone without a car (about 25-30 minutes walking or a short ride). It is an analysis choice for this project, not an official medical standard.
+2. **300 m bus stop distance:** Commonly used walking distance to a bus stop in city planning (fits SDG 11.2.1).
+3. **500 m hexagons:** Hexagons fit WorldPop 100 m raster aggregation well and are wide enough to hide a person's exact home address for KVKK privacy.
+4. **Real vs. synthetic records:** Real OSM, EGO, WorldPop, and sampled duty lists are used first. Extra generated rows needed to reach 200 rows per table are marked with `is_synthetic` so results stay honest.
+5. **E2SFCA option:** Even though the main report uses a simple 2 km threshold so it is easy to read, keeping `population_cell`, active `duty_shift`, and road distances in the same database allows calculating an E2SFCA score (like Roubin et al., 2025) later without changing the tables.
