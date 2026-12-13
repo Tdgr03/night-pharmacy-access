@@ -35,8 +35,8 @@
     
   </defs>
   <rect x="0" y="0" width="1380" height="920" fill="#FFFFFF"/>
-  <text x="45" y="38" class="title">Sequence Diagram — UC-01: Find Nearest On-Duty Pharmacies</text>
-  <text x="45" y="58" class="subtitle">Time-ordered interaction showing KVKK 500 m anonymisation, PostGIS KNN filtering, pgRouting network distance, bus-stop lookup, and 112 fallback</text>
+  <text x="45" y="38" class="title">Sequence Diagram: UC-01 Find Nearest On-Duty Pharmacies</text>
+  <text x="45" y="58" class="subtitle">Step-by-step flow: 500 m privacy rounding, PostGIS KNN search, pgRouting road distance, bus stops, and 112 notice</text>
   <line x1="95" y1="148" x2="95" y2="875" stroke="#566573" stroke-width="1.4" stroke-dasharray="6,5"/>
   <circle cx="95" cy="88" r="9" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
   <line x1="95" y1="97" x2="95" y2="117" stroke="#1B3A57" stroke-width="1.8"/>

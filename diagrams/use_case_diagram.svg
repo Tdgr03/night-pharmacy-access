@@ -35,8 +35,8 @@
     
   </defs>
   <rect x="0" y="0" width="1400" height="900" fill="#FFFFFF"/>
-  <text x="40" y="36" class="title">Use-Case Diagram — Night Pharmacy Access System</text>
-  <text x="40" y="56" class="subtitle">Five stakeholders (actors), core functional use cases (UC-01 to UC-09), and UML &lt;&lt;include&gt;&gt; / &lt;&lt;extend&gt;&gt; relationships</text>
+  <text x="40" y="36" class="title">Use-Case Diagram: Night Pharmacy Access System</text>
+  <text x="40" y="56" class="subtitle">5 actors, 9 main use cases (UC-01 to UC-09), and UML &lt;&lt;include&gt;&gt; / &lt;&lt;extend&gt;&gt; links</text>
   <rect x="220" y="76" width="920" height="790" rx="10" fill="#FAFCFE" stroke="#1B3A57" stroke-width="2"/>
   <text x="680" y="101" text-anchor="middle" class="st-hdr">Night Pharmacy Access System</text>
   <circle cx="100" cy="195" r="12" fill="#FFFFFF" stroke="#1B3A57" stroke-width="2"/>
@@ -98,8 +98,8 @@
   <text x="410" y="207" text-anchor="middle" class="uc-txt">UC-01: Find Nearest</text>
   <text x="410" y="222" text-anchor="middle" class="uc-txt">On-Duty Pharmacies</text>
   <ellipse cx="755" cy="148" rx="125" ry="25" fill="#E8F6F3" stroke="#1F7A6E" stroke-width="1.6"/>
-  <text x="755" y="145" text-anchor="middle" class="uc-txt">Anonymise Location</text>
-  <text x="755" y="160" text-anchor="middle" class="uc-txt">(500 m Cell)</text>
+  <text x="755" y="145" text-anchor="middle" class="uc-txt">Round Location to</text>
+  <text x="755" y="160" text-anchor="middle" class="uc-txt">500 m Cell (KVKK)</text>
   <ellipse cx="755" cy="210" rx="125" ry="25" fill="#E8F6F3" stroke="#1F7A6E" stroke-width="1.6"/>
   <text x="755" y="207" text-anchor="middle" class="uc-txt">Calculate Road-Network</text>
   <text x="755" y="222" text-anchor="middle" class="uc-txt">Distance (pgRouting)</text>

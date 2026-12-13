@@ -1,29 +1,29 @@
 # Design Diagrams (W2)
 
-This folder contains the Entity–Relationship diagram and three supporting UML design diagrams for the **Night Pharmacy Access** system. Each diagram is provided in three formats:
+This folder has the Entity-Relationship (ER) diagram and three UML design diagrams for the **Night Pharmacy Access** project. Each diagram is saved in three formats:
 
-- **Mermaid** (rendered directly below on GitHub)
-- **draw.io (`.drawio`)** editable source files (openable at https://app.diagrams.net/)
-- **PNG and SVG** exports for the final report
+- **Mermaid** (shown below directly on GitHub)
+- **draw.io (`.drawio`)** files (can be opened and edited at https://app.diagrams.net/)
+- **PNG and SVG** images (for the final report)
 
-| Diagram | Editable Source | Vector | Report Image |
+| Diagram | Editable File | Vector | Image |
 |---|---|---|---|
-| 1. Entity–Relationship Diagram | [er_diagram.drawio](./er_diagram.drawio) | [er_diagram.svg](./er_diagram.svg) | [er_diagram.png](./er_diagram.png) |
+| 1. Entity-Relationship Diagram | [er_diagram.drawio](./er_diagram.drawio) | [er_diagram.svg](./er_diagram.svg) | [er_diagram.png](./er_diagram.png) |
 | 2. Use-Case Diagram | [use_case_diagram.drawio](./use_case_diagram.drawio) | [use_case_diagram.svg](./use_case_diagram.svg) | [use_case_diagram.png](./use_case_diagram.png) |
 | 3. State-Machine Diagram (`DutyShift`) | [state_machine_diagram.drawio](./state_machine_diagram.drawio) | [state_machine_diagram.svg](./state_machine_diagram.svg) | [state_machine_diagram.png](./state_machine_diagram.png) |
 | 4. Sequence Diagram (`UC-01`) | [sequence_diagram.drawio](./sequence_diagram.drawio) | [sequence_diagram.svg](./sequence_diagram.svg) | [sequence_diagram.png](./sequence_diagram.png) |
 
 ---
 
-## 1. Entity–Relationship Diagram
+## 1. Entity-Relationship Diagram
 
-The database model consists of **seven tables** (six core entities plus one associative table `pharmacy_bus_stop` resolving the many-to-many link between pharmacies and EGO bus stops).
+The database has **7 tables** (6 main entities + 1 link table `pharmacy_bus_stop` for the many-to-many relation between pharmacies and EGO bus stops).
 
-Key design choices:
-- **Time-dependent supply:** Following Roubin et al. (2025), pharmacy availability is stored in `duty_shift` rather than as static fields on `pharmacy`, so queries always filter active, verified shifts for the requested night.
-- **Privacy (KVKK 6698):** `access_query` stores only a foreign key to the containing 500 m `population_cell` (`cell_id`), with no user ID, exact GPS coordinate, or health fields.
-- **District as an attribute:** `district` is kept as a constrained column (`'Çankaya'`, `'Yenimahalle'`) instead of a separate table, because Ankara has only 25 districts (2 in the study area) while every table in W3 must hold at least 200 rows.
-- **Routing layer:** OSM road segments (`road_edge`) are loaded separately into PostGIS for `pgRouting` shortest-path calculations.
+Main design points:
+- **Separate shift table:** Based on Roubin et al. (2025), night duty hours are kept in `duty_shift` instead of inside `pharmacy`, so queries filter active and verified shifts for that night.
+- **Privacy (KVKK 6698):** `access_query` only keeps the 500 m `population_cell` ID (`cell_id`), with no user ID, exact GPS point, or health data.
+- **District column:** `district` is kept as a text column (`'Çankaya'`, `'Yenimahalle'`) instead of a separate table, since there are only 2 districts in the study area (25 in Ankara) and each table needs at least 200 rows.
+- **Road network:** OpenStreetMap roads (`road_edge`) are loaded separately into PostGIS for `pgRouting` in W3.
 
 ![Entity-Relationship Diagram](./er_diagram.png)
 
@@ -98,7 +98,7 @@ erDiagram
 
 ## 2. Use-Case Diagram
 
-The use-case diagram links all **five stakeholders** to the system's nine use cases (`UC-01` to `UC-09`), together with required `<<include>>` sub-functions (500 m anonymisation, road-network distance calculation, duty verification, underserved cell detection) and optional `<<extend>>` behaviours (nearby bus stops and the 112 / official-list notice).
+This diagram connects all **5 stakeholders** to the 9 use cases (`UC-01` to `UC-09`), together with required `<<include>>` steps (500 m privacy rounding, road distance, shift verification, finding uncovered cells) and optional `<<extend>>` parts (nearby bus stops and the 112 / official list notice).
 
 ![Use-Case Diagram](./use_case_diagram.png)
 
@@ -112,7 +112,7 @@ flowchart LR
 
     subgraph System["Night Pharmacy Access System"]
         UC01(("UC-01: Find Nearest<br/>On-Duty Pharmacies"))
-        INC1(("Anonymise Location<br/>(500 m Cell)"))
+        INC1(("Round Location to<br/>500 m Cell (KVKK)"))
         INC2(("Calculate Road-Network<br/>Distance (pgRouting)"))
         EXT1(("View Nearby EGO<br/>Bus Stops (<= 300 m)"))
         EXT2(("Show 112 & Official<br/>List Notice"))
@@ -150,7 +150,7 @@ flowchart LR
 
 ## 3. State-Machine Diagram (`DutyShift`)
 
-This diagram models the seven permitted states of a `duty_shift` record (`Planned`, `Published`, `Active`, `UnderReview`, `Reassigned`, `Cancelled`, `Completed`). Only `Active` shifts that have passed verification are returned as confirmed open pharmacies in citizen queries. A citizen `"closed"` report transitions an `Active` shift to `UnderReview` until the Ankara Chamber of Pharmacists confirms its actual status.
+This diagram shows the 7 possible states of a `duty_shift` record (`Planned`, `Published`, `Active`, `UnderReview`, `Reassigned`, `Cancelled`, `Completed`). Only verified `Active` shifts are shown to citizens as confirmed open pharmacies. If a user reports a pharmacy as closed, the shift moves to `UnderReview` until the Chamber checks it.
 
 ![State-Machine Diagram](./state_machine_diagram.png)
 
@@ -175,7 +175,7 @@ stateDiagram-v2
 
 ## 4. Sequence Diagram (`UC-01: Find Nearest On-Duty Pharmacies`)
 
-This sequence diagram traces the step-by-step execution of a citizen search at night. The raw coordinate is mapped to its containing 500 m `population_cell` and discarded before any query log is written (KVKK Law No. 6698). PostGIS filters for `Active` and `Verified` shifts using KNN, `pgRouting` calculates exact road-network distances, and nearby EGO bus stops within 300 m are attached to the top three results along with the 112 and official-list notice.
+This diagram shows what happens step by step when a citizen searches for an on-duty pharmacy at night. First, the exact location is matched to a 500 m `population_cell` and deleted before logging (KVKK 6698). Then PostGIS finds active and verified candidates with KNN, `pgRouting` calculates road distances, nearby EGO bus stops within 300 m are added, and the top 3 results are shown with the 112 and official-list notice.
 
 ![Sequence Diagram](./sequence_diagram.png)
 
@@ -209,4 +209,3 @@ sequenceDiagram
         UI-->>Citizen: 4b: showFallback(official Chamber list & call 112)
     end
 ```
-

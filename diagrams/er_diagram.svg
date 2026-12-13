@@ -35,8 +35,8 @@
     
   </defs>
   <rect x="0" y="0" width="1380" height="880" fill="#FFFFFF"/>
-  <text x="50" y="38" class="title">Entity–Relationship Diagram — Night Pharmacy Access System</text>
-  <text x="50" y="58" class="subtitle">Conceptual &amp; logical PostGIS model (7 tables: 6 core entities + 1 associative M:N table) · Crow's Foot notation · SRID 4326 (metric analyses in EPSG:32636)</text>
+  <text x="50" y="38" class="title">Entity-Relationship Diagram: Night Pharmacy Access System</text>
+  <text x="50" y="58" class="subtitle">PostGIS database model (7 tables: 6 main entities + 1 M:N link table) | Crow's Foot notation | EPSG:4326 (meters in EPSG:32636)</text>
   <rect x="50" y="95" width="310" height="140" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
   <path d="M 56,95 L 354,95 Q 360,95 360,101 L 360,129 L 50,129 L 50,101 Q 50,95 56,95 Z" fill="#1B3A57"/>
   <text x="62" y="117" class="tbl-hdr">POPULATION_CELL</text>
@@ -212,10 +212,10 @@
   <text x="1156" y="548" class="card-lbl">0..*</text>
   <text x="1168" y="613" class="card-lbl">1</text>
   <rect x="50" y="675" width="780" height="165" rx="6" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1.4"/>
-  <text x="66" y="699" class="note-hdr">Design Notes &amp; Spatial Conventions</text>
-  <text x="66" y="723" class="note-txt">• Keys: PK = Primary Key, FK = Foreign Key, GEO = PostGIS Geometry column (stored in WGS 84 / EPSG:4326; metric queries in EPSG:32636).</text>
-  <text x="66" y="745" class="note-txt">• District attribute: Stored as a constrained field ('Çankaya', 'Yenimahalle') rather than a lookup table, since the project requires ≥ 200 rows per table.</text>
-  <text x="66" y="767" class="note-txt">• Privacy (KVKK 6698): ACCESS_QUERY links only to a 500 m POPULATION_CELL (no user ID, exact GPS coordinate, or health/medicine fields).</text>
-  <text x="66" y="789" class="note-txt">• Spatiotemporal supply (Roubin et al., 2025): DUTY_SHIFT separates time-varying availability and verification_status from static PHARMACY points.</text>
-  <text x="66" y="811" class="note-txt">• Routing layer: OSM road segments (road_edge) are loaded separately in PostGIS for pgRouting shortest-path calculations in W3.</text>
+  <text x="66" y="699" class="note-hdr">Notes</text>
+  <text x="66" y="723" class="note-txt">• Keys: PK = Primary Key, FK = Foreign Key, GEO = PostGIS geometry (stored in EPSG:4326; meter calculations in EPSG:32636).</text>
+  <text x="66" y="745" class="note-txt">• District column: Kept as a text field ('Çankaya', 'Yenimahalle') instead of a separate table, because each table needs &gt;= 200 rows.</text>
+  <text x="66" y="767" class="note-txt">• Privacy (KVKK 6698): ACCESS_QUERY saves only the 500 m POPULATION_CELL id (no user ID, exact coordinate, or health info).</text>
+  <text x="66" y="789" class="note-txt">• Time-based shifts (Roubin et al., 2025): DUTY_SHIFT separates daily duty hours and verification status from static PHARMACY points.</text>
+  <text x="66" y="811" class="note-txt">• Roads: OpenStreetMap road edges (road_edge) are loaded separately in PostGIS for pgRouting road distances in W3.</text>
 </svg>

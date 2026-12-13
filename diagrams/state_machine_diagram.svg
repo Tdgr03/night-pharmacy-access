@@ -35,8 +35,8 @@
     
   </defs>
   <rect x="0" y="0" width="1380" height="760" fill="#FFFFFF"/>
-  <text x="45" y="38" class="title">State-Machine Diagram — DutyShift Lifecycle</text>
-  <text x="45" y="58" class="subtitle">Permitted states, trigger events, and guard conditions for a single night-duty shift record (duty_shift.status)</text>
+  <text x="45" y="38" class="title">State-Machine Diagram: DutyShift Status</text>
+  <text x="45" y="58" class="subtitle">Allowed states, events, and conditions for a night-duty shift record (duty_shift.status)</text>
   <circle cx="75" cy="195" r="12" fill="#1B3A57"/>
   <circle cx="1252" cy="348" r="14" fill="#FFFFFF" stroke="#1B3A57" stroke-width="2"/>
   <circle cx="1252" cy="348" r="8" fill="#1B3A57"/>
@@ -109,9 +109,9 @@
   <text x="1182" y="507" class="st-sub">entry / hide from search</text>
   <text x="1182" y="523" class="st-sub">do / exclude from load</text>
   <rect x="45" y="615" width="1290" height="105" rx="6" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1.3"/>
-  <text x="65" y="640" class="note-hdr">Lifecycle Integrity Rules (NFR-04 &amp; NFR-08)</text>
-  <text x="65" y="662" class="note-txt">• Only shifts in the Active state with verification_status = 'Verified' are returned as confirmed open pharmacies in citizen search queries (UC-01).</text>
-  <text x="65" y="678" class="note-txt">• A single 'closed' citizen report (UC-02) moves an Active shift to UnderReview immediately so subsequent users are not sent to a closed pharmacy.</text>
-  <text x="65" y="694" class="note-txt">• Reassigned shifts return to Published only after the Ankara Chamber of Pharmacists verifies the replacement record.</text>
-  <text x="65" y="710" class="note-txt">• Completed and Cancelled are terminal states; Completed shifts remain in duty_shift for 30-day duty-load fairness analysis (UC-07).</text>
+  <text x="65" y="640" class="note-hdr">Status Rules (NFR-04 &amp; NFR-08)</text>
+  <text x="65" y="662" class="note-txt">• Only shifts in Active state with verification_status = 'Verified' are shown as confirmed open pharmacies in citizen searches (UC-01).</text>
+  <text x="65" y="678" class="note-txt">• If a citizen sends a 'closed' report (UC-02), an Active shift moves to UnderReview right away so other users are not sent there.</text>
+  <text x="65" y="694" class="note-txt">• Reassigned shifts go back to Published only after the Ankara Chamber of Pharmacists verifies the replacement record.</text>
+  <text x="65" y="710" class="note-txt">• Completed and Cancelled are end states; Completed shifts stay in duty_shift for the 30-day duty balance check (UC-07).</text>
 </svg>
