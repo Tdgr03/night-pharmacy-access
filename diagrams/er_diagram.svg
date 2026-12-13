@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="880" viewBox="0 0 1380 880">
+  <defs>
+    <style>
+      text { font-family: Segoe UI, Arial, Helvetica, sans-serif; fill: #1C2833; }
+      .title { font-size: 20px; font-weight: 700; fill: #1B3A57; }
+      .subtitle { font-size: 12.5px; fill: #566573; }
+      .tbl-hdr { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .tbl-attr { font-size: 11.5px; fill: #1C2833; }
+      .tbl-key { font-size: 10.5px; font-weight: 700; fill: #1B3A57; }
+      .tbl-type { font-size: 11px; fill: #566573; }
+      .rel-lbl { font-size: 11px; font-weight: 600; fill: #1B3A57; }
+      .card-lbl { font-size: 10.5px; font-weight: 700; fill: #2E6B9E; }
+      .note-hdr { font-size: 12px; font-weight: 700; fill: #1B3A57; }
+      .note-txt { font-size: 11px; fill: #566573; }
+      .uc-txt { font-size: 11.5px; font-weight: 600; fill: #1C2833; }
+      .actor-txt { font-size: 12px; font-weight: 700; fill: #1B3A57; }
+      .stereo { font-size: 10.5px; font-style: italic; fill: #2E6B9E; }
+      .st-hdr { font-size: 13px; font-weight: 700; fill: #1B3A57; }
+      .st-sub { font-size: 10.5px; fill: #566573; }
+      .tr-lbl { font-size: 11px; font-weight: 600; fill: #1C2833; }
+      .seq-hdr { font-size: 12.5px; font-weight: 700; fill: #1B3A57; }
+      .seq-msg { font-size: 11px; fill: #1C2833; }
+      .seq-guard { font-size: 11px; font-weight: 700; fill: #1B3A57; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B3A57"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#2E6B9E" stroke-width="1.6"/>
+    </marker>
+    <marker id="open-arrow-navy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#1B3A57" stroke-width="1.6"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1380" height="880" fill="#FFFFFF"/>
+  <text x="50" y="38" class="title">Entity–Relationship Diagram — Night Pharmacy Access System</text>
+  <text x="50" y="58" class="subtitle">Conceptual &amp; logical PostGIS model (7 tables: 6 core entities + 1 associative M:N table) · Crow's Foot notation · SRID 4326 (metric analyses in EPSG:32636)</text>
+  <rect x="50" y="95" width="310" height="140" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 56,95 L 354,95 Q 360,95 360,101 L 360,129 L 50,129 L 50,101 Q 50,95 56,95 Z" fill="#1B3A57"/>
+  <text x="62" y="117" class="tbl-hdr">POPULATION_CELL</text>
+  <text x="62" y="147" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="112" y="147" class="tbl-attr">cell_id</text>
+  <text x="348" y="147" text-anchor="end" class="tbl-type">INTEGER</text>
+  <rect x="51" y="157" width="308" height="24" fill="#F8F9FA"/>
+  <text x="112" y="171" class="tbl-attr">district</text>
+  <text x="348" y="171" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <text x="112" y="195" class="tbl-attr">population</text>
+  <text x="348" y="195" text-anchor="end" class="tbl-type">INTEGER</text>
+  <rect x="51" y="205" width="308" height="24" fill="#F8F9FA"/>
+  <text x="62" y="219" class="tbl-key" style="fill:#1F7A6E">GEO</text>
+  <text x="112" y="219" class="tbl-attr">geom</text>
+  <text x="348" y="219" text-anchor="end" class="tbl-type">POLYGON (4326)</text>
+  <rect x="470" y="85" width="360" height="212" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 476,85 L 824,85 Q 830,85 830,91 L 830,119 L 470,119 L 470,91 Q 470,85 476,85 Z" fill="#1B3A57"/>
+  <text x="482" y="107" class="tbl-hdr">ACCESS_QUERY</text>
+  <text x="482" y="137" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="532" y="137" class="tbl-attr">query_id</text>
+  <text x="818" y="137" text-anchor="end" class="tbl-type">SERIAL</text>
+  <rect x="471" y="147" width="358" height="24" fill="#F8F9FA"/>
+  <text x="482" y="161" class="tbl-key" style="fill:#2E6B9E">FK</text>
+  <text x="532" y="161" class="tbl-attr">cell_id</text>
+  <text x="818" y="161" text-anchor="end" class="tbl-type">INTEGER</text>
+  <text x="482" y="185" class="tbl-key" style="fill:#2E6B9E">FK</text>
+  <text x="532" y="185" class="tbl-attr">recommended_pharmacy_id</text>
+  <text x="818" y="185" text-anchor="end" class="tbl-type">INTEGER</text>
+  <rect x="471" y="195" width="358" height="24" fill="#F8F9FA"/>
+  <text x="532" y="209" class="tbl-attr">query_time</text>
+  <text x="818" y="209" text-anchor="end" class="tbl-type">TIMESTAMP</text>
+  <text x="532" y="233" class="tbl-attr">network_distance_m</text>
+  <text x="818" y="233" text-anchor="end" class="tbl-type">NUMERIC(8,2)</text>
+  <rect x="471" y="243" width="358" height="24" fill="#F8F9FA"/>
+  <text x="532" y="257" class="tbl-attr">within_2km</text>
+  <text x="818" y="257" text-anchor="end" class="tbl-type">BOOLEAN</text>
+  <text x="532" y="281" class="tbl-attr">is_synthetic</text>
+  <text x="818" y="281" text-anchor="end" class="tbl-type">BOOLEAN</text>
+  <rect x="950" y="85" width="370" height="212" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 956,85 L 1314,85 Q 1320,85 1320,91 L 1320,119 L 950,119 L 950,91 Q 950,85 956,85 Z" fill="#1B3A57"/>
+  <text x="962" y="107" class="tbl-hdr">PHARMACY</text>
+  <text x="962" y="137" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="1012" y="137" class="tbl-attr">pharmacy_id</text>
+  <text x="1308" y="137" text-anchor="end" class="tbl-type">SERIAL</text>
+  <rect x="951" y="147" width="368" height="24" fill="#F8F9FA"/>
+  <text x="1012" y="161" class="tbl-attr">name</text>
+  <text x="1308" y="161" text-anchor="end" class="tbl-type">VARCHAR(120)</text>
+  <text x="1012" y="185" class="tbl-attr">address</text>
+  <text x="1308" y="185" text-anchor="end" class="tbl-type">TEXT</text>
+  <rect x="951" y="195" width="368" height="24" fill="#F8F9FA"/>
+  <text x="1012" y="209" class="tbl-attr">district</text>
+  <text x="1308" y="209" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <text x="1012" y="233" class="tbl-attr">phone</text>
+  <text x="1308" y="233" text-anchor="end" class="tbl-type">VARCHAR(25)</text>
+  <rect x="951" y="243" width="368" height="24" fill="#F8F9FA"/>
+  <text x="1012" y="257" class="tbl-attr">is_synthetic</text>
+  <text x="1308" y="257" text-anchor="end" class="tbl-type">BOOLEAN</text>
+  <text x="962" y="281" class="tbl-key" style="fill:#1F7A6E">GEO</text>
+  <text x="1012" y="281" class="tbl-attr">geom</text>
+  <text x="1308" y="281" text-anchor="end" class="tbl-type">POINT (4326)</text>
+  <rect x="50" y="395" width="310" height="212" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 56,395 L 354,395 Q 360,395 360,401 L 360,429 L 50,429 L 50,401 Q 50,395 56,395 Z" fill="#1B3A57"/>
+  <text x="62" y="417" class="tbl-hdr">FEEDBACK</text>
+  <text x="62" y="447" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="112" y="447" class="tbl-attr">feedback_id</text>
+  <text x="348" y="447" text-anchor="end" class="tbl-type">SERIAL</text>
+  <rect x="51" y="457" width="308" height="24" fill="#F8F9FA"/>
+  <text x="62" y="471" class="tbl-key" style="fill:#2E6B9E">FK</text>
+  <text x="112" y="471" class="tbl-attr">shift_id</text>
+  <text x="348" y="471" text-anchor="end" class="tbl-type">INTEGER</text>
+  <text x="112" y="495" class="tbl-attr">report_type</text>
+  <text x="348" y="495" text-anchor="end" class="tbl-type">VARCHAR(25)</text>
+  <rect x="51" y="505" width="308" height="24" fill="#F8F9FA"/>
+  <text x="112" y="519" class="tbl-attr">note</text>
+  <text x="348" y="519" text-anchor="end" class="tbl-type">TEXT</text>
+  <text x="112" y="543" class="tbl-attr">reported_at</text>
+  <text x="348" y="543" text-anchor="end" class="tbl-type">TIMESTAMP</text>
+  <rect x="51" y="553" width="308" height="24" fill="#F8F9FA"/>
+  <text x="112" y="567" class="tbl-attr">review_status</text>
+  <text x="348" y="567" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <text x="112" y="591" class="tbl-attr">is_synthetic</text>
+  <text x="348" y="591" text-anchor="end" class="tbl-type">BOOLEAN</text>
+  <rect x="470" y="375" width="360" height="260" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 476,375 L 824,375 Q 830,375 830,381 L 830,409 L 470,409 L 470,381 Q 470,375 476,375 Z" fill="#1B3A57"/>
+  <text x="482" y="397" class="tbl-hdr">DUTY_SHIFT</text>
+  <text x="482" y="427" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="532" y="427" class="tbl-attr">shift_id</text>
+  <text x="818" y="427" text-anchor="end" class="tbl-type">SERIAL</text>
+  <rect x="471" y="437" width="358" height="24" fill="#F8F9FA"/>
+  <text x="482" y="451" class="tbl-key" style="fill:#2E6B9E">FK</text>
+  <text x="532" y="451" class="tbl-attr">pharmacy_id</text>
+  <text x="818" y="451" text-anchor="end" class="tbl-type">INTEGER</text>
+  <text x="532" y="475" class="tbl-attr">shift_date</text>
+  <text x="818" y="475" text-anchor="end" class="tbl-type">DATE</text>
+  <rect x="471" y="485" width="358" height="24" fill="#F8F9FA"/>
+  <text x="532" y="499" class="tbl-attr">start_time</text>
+  <text x="818" y="499" text-anchor="end" class="tbl-type">TIMESTAMP</text>
+  <text x="532" y="523" class="tbl-attr">end_time</text>
+  <text x="818" y="523" text-anchor="end" class="tbl-type">TIMESTAMP</text>
+  <rect x="471" y="533" width="358" height="24" fill="#F8F9FA"/>
+  <text x="532" y="547" class="tbl-attr">status</text>
+  <text x="818" y="547" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <text x="532" y="571" class="tbl-attr">verification_status</text>
+  <text x="818" y="571" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <rect x="471" y="581" width="358" height="24" fill="#F8F9FA"/>
+  <text x="532" y="595" class="tbl-attr">source</text>
+  <text x="818" y="595" text-anchor="end" class="tbl-type">VARCHAR(40)</text>
+  <text x="532" y="619" class="tbl-attr">is_synthetic</text>
+  <text x="818" y="619" text-anchor="end" class="tbl-type">BOOLEAN</text>
+  <rect x="950" y="410" width="370" height="116" rx="6" fill="#FFFFFF" stroke="#1F7A6E" stroke-width="1.8"/>
+  <path d="M 956,410 L 1314,410 Q 1320,410 1320,416 L 1320,444 L 950,444 L 950,416 Q 950,410 956,410 Z" fill="#1F7A6E"/>
+  <text x="962" y="432" class="tbl-hdr">PHARMACY_BUS_STOP (M:N)</text>
+  <text x="962" y="462" class="tbl-key" style="fill:#1B3A57">PK,FK</text>
+  <text x="1012" y="462" class="tbl-attr">pharmacy_id</text>
+  <text x="1308" y="462" text-anchor="end" class="tbl-type">INTEGER</text>
+  <rect x="951" y="472" width="368" height="24" fill="#F8F9FA"/>
+  <text x="962" y="486" class="tbl-key" style="fill:#1B3A57">PK,FK</text>
+  <text x="1012" y="486" class="tbl-attr">stop_id</text>
+  <text x="1308" y="486" text-anchor="end" class="tbl-type">INTEGER</text>
+  <text x="1012" y="510" class="tbl-attr">walk_distance_m</text>
+  <text x="1308" y="510" text-anchor="end" class="tbl-type">NUMERIC(6,2)</text>
+  <rect x="950" y="625" width="370" height="164" rx="6" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <path d="M 956,625 L 1314,625 Q 1320,625 1320,631 L 1320,659 L 950,659 L 950,631 Q 950,625 956,625 Z" fill="#1B3A57"/>
+  <text x="962" y="647" class="tbl-hdr">BUS_STOP</text>
+  <text x="962" y="677" class="tbl-key" style="fill:#1B3A57">PK</text>
+  <text x="1012" y="677" class="tbl-attr">stop_id</text>
+  <text x="1308" y="677" text-anchor="end" class="tbl-type">SERIAL</text>
+  <rect x="951" y="687" width="368" height="24" fill="#F8F9FA"/>
+  <text x="1012" y="701" class="tbl-attr">stop_name</text>
+  <text x="1308" y="701" text-anchor="end" class="tbl-type">VARCHAR(120)</text>
+  <text x="1012" y="725" class="tbl-attr">route_codes</text>
+  <text x="1308" y="725" text-anchor="end" class="tbl-type">TEXT</text>
+  <rect x="951" y="735" width="368" height="24" fill="#F8F9FA"/>
+  <text x="1012" y="749" class="tbl-attr">district</text>
+  <text x="1308" y="749" text-anchor="end" class="tbl-type">VARCHAR(20)</text>
+  <text x="962" y="773" class="tbl-key" style="fill:#1F7A6E">GEO</text>
+  <text x="1012" y="773" class="tbl-attr">geom</text>
+  <text x="1308" y="773" text-anchor="end" class="tbl-type">POINT (4326)</text>
+  <line x1="360" y1="165" x2="470" y2="165" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="370" y1="158" x2="370" y2="172" stroke="#1B3A57" stroke-width="1.8"/><line x1="376" y1="158" x2="376" y2="172" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="470" y1="157" x2="456" y2="165" stroke="#1B3A57" stroke-width="1.8"/><line x1="470" y1="173" x2="456" y2="165" stroke="#1B3A57" stroke-width="1.8"/><circle cx="449" cy="165" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="415" y="155" text-anchor="middle" class="rel-lbl">anonymises</text>
+  <text x="374" y="185" class="card-lbl">1</text>
+  <text x="440" y="185" class="card-lbl">0..*</text>
+  <line x1="830" y1="165" x2="950" y2="165" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="830" y1="157" x2="844" y2="165" stroke="#1B3A57" stroke-width="1.8"/><line x1="830" y1="173" x2="844" y2="165" stroke="#1B3A57" stroke-width="1.8"/><circle cx="851" cy="165" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="940" y1="158" x2="940" y2="172" stroke="#1B3A57" stroke-width="1.8"/><line x1="934" y1="158" x2="934" y2="172" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="890" y="155" text-anchor="middle" class="rel-lbl">recommends</text>
+  <text x="840" y="185" class="card-lbl">0..*</text>
+  <text x="930" y="185" class="card-lbl">1</text>
+  <polyline points="1040,297 1040,335 650,335 650,375" fill="none" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="1033" y1="307" x2="1047" y2="307" stroke="#1B3A57" stroke-width="1.8"/><line x1="1033" y1="313" x2="1047" y2="313" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="642" y1="375" x2="650" y2="361" stroke="#1B3A57" stroke-width="1.8"/><line x1="658" y1="375" x2="650" y2="361" stroke="#1B3A57" stroke-width="1.8"/><circle cx="650" cy="354" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="845" y="327" text-anchor="middle" class="rel-lbl">assigned to</text>
+  <text x="1054" y="315" class="card-lbl">1</text>
+  <text x="664" y="365" class="card-lbl">0..*</text>
+  <line x1="360" y1="485" x2="470" y2="485" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="360" y1="477" x2="374" y2="485" stroke="#1B3A57" stroke-width="1.8"/><line x1="360" y1="493" x2="374" y2="485" stroke="#1B3A57" stroke-width="1.8"/><circle cx="381" cy="485" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="460" y1="478" x2="460" y2="492" stroke="#1B3A57" stroke-width="1.8"/><line x1="454" y1="478" x2="454" y2="492" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="415" y="475" text-anchor="middle" class="rel-lbl">receives</text>
+  <text x="370" y="505" class="card-lbl">0..*</text>
+  <text x="450" y="505" class="card-lbl">1</text>
+  <line x1="1190" y1="297" x2="1190" y2="410" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="1183" y1="307" x2="1197" y2="307" stroke="#1B3A57" stroke-width="1.8"/><line x1="1183" y1="313" x2="1197" y2="313" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="1182" y1="410" x2="1190" y2="396" stroke="#1B3A57" stroke-width="1.8"/><line x1="1198" y1="410" x2="1190" y2="396" stroke="#1B3A57" stroke-width="1.8"/><circle cx="1190" cy="389" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="1202" y="357" class="rel-lbl">served via (M:N)</text>
+  <text x="1168" y="317" class="card-lbl">1</text>
+  <text x="1156" y="400" class="card-lbl">0..*</text>
+  <line x1="1190" y1="526" x2="1190" y2="625" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="1182" y1="526" x2="1190" y2="540" stroke="#1B3A57" stroke-width="1.8"/><line x1="1198" y1="526" x2="1190" y2="540" stroke="#1B3A57" stroke-width="1.8"/><circle cx="1190" cy="547" r="4.5" fill="#FFFFFF" stroke="#1B3A57" stroke-width="1.8"/>
+  <line x1="1183" y1="615" x2="1197" y2="615" stroke="#1B3A57" stroke-width="1.8"/><line x1="1183" y1="609" x2="1197" y2="609" stroke="#1B3A57" stroke-width="1.8"/>
+  <text x="1202" y="579" class="rel-lbl">links to stop</text>
+  <text x="1156" y="548" class="card-lbl">0..*</text>
+  <text x="1168" y="613" class="card-lbl">1</text>
+  <rect x="50" y="675" width="780" height="165" rx="6" fill="#F8F9FA" stroke="#BDC3C7" stroke-width="1.4"/>
+  <text x="66" y="699" class="note-hdr">Design Notes &amp; Spatial Conventions</text>
+  <text x="66" y="723" class="note-txt">• Keys: PK = Primary Key, FK = Foreign Key, GEO = PostGIS Geometry column (stored in WGS 84 / EPSG:4326; metric queries in EPSG:32636).</text>
+  <text x="66" y="745" class="note-txt">• District attribute: Stored as a constrained field ('Çankaya', 'Yenimahalle') rather than a lookup table, since the project requires ≥ 200 rows per table.</text>
+  <text x="66" y="767" class="note-txt">• Privacy (KVKK 6698): ACCESS_QUERY links only to a 500 m POPULATION_CELL (no user ID, exact GPS coordinate, or health/medicine fields).</text>
+  <text x="66" y="789" class="note-txt">• Spatiotemporal supply (Roubin et al., 2025): DUTY_SHIFT separates time-varying availability and verification_status from static PHARMACY points.</text>
+  <text x="66" y="811" class="note-txt">• Routing layer: OSM road segments (road_edge) are loaded separately in PostGIS for pgRouting shortest-path calculations in W3.</text>
+</svg>
