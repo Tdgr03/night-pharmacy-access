@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="770" viewBox="0 0 1220 770">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820">
   <defs>
     <style>
       text { font-family: Helvetica, Arial, sans-serif; fill: #000000; }
@@ -19,87 +19,94 @@
       <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.3"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1220" height="770" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1240" height="820" fill="#FFFFFF"/>
   <text x="35" y="34" class="diag-title">Sequence Diagram (UC-01: Find Nearest On-Duty Pharmacies)</text>
-  <line x1="90" y1="128" x2="90" y2="735" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <line x1="90" y1="128" x2="90" y2="785" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
   <circle cx="90" cy="70" r="8" fill="#FFFFFF" stroke="#000000" stroke-width="1.3"/>
   <line x1="90" y1="78" x2="90" y2="98" stroke="#000000" stroke-width="1.3"/>
   <line x1="79" y1="85" x2="101" y2="85" stroke="#000000" stroke-width="1.3"/>
   <line x1="90" y1="98" x2="81" y2="111" stroke="#000000" stroke-width="1.3"/>
   <line x1="90" y1="98" x2="99" y2="111" stroke="#000000" stroke-width="1.3"/>
   <text x="90" y="125" text-anchor="middle" class="box-hdr">:Citizen</text>
-  <line x1="385" y1="128" x2="385" y2="735" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <rect x="311" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
-  <text x="385" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:QueryInterface</text>
-  <line x1="630" y1="128" x2="630" y2="735" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <rect x="556" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
-  <text x="630" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:PrivacyFilter</text>
-  <line x1="880" y1="128" x2="880" y2="735" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <rect x="806" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
-  <text x="880" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:PostGISDatabase</text>
-  <line x1="1115" y1="128" x2="1115" y2="735" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
-  <rect x="1041" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
-  <text x="1115" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:RoutingEngine</text>
-  <rect x="45" y="385" width="1135" height="325" fill="none" stroke="#000000" stroke-width="1.2"/>
-  <polygon points="45,385 93,385 93,401 83,409 45,409" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="56" y="401" class="lbl-b">alt</text>
-  <text x="112" y="402" class="lbl-b">[active verified pharmacies found]</text>
-  <line x1="45" y1="602" x2="1180" y2="602" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
-  <text x="112" y="620" class="lbl-b">[no active verified pharmacy found]</text>
-  <rect x="85" y="150" width="10" height="545" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="380" y="154" width="10" height="536" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="625" y="188" width="10" height="112" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="875" y="220" width="10" height="35" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="875" y="325" width="10" height="37" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="1110" y="422" width="10" height="42" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="875" y="492" width="10" height="36" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="875" y="552" width="10" height="22" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <rect x="875" y="634" width="10" height="22" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
-  <line x1="95" y1="162" x2="380" y2="162" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="117.0" y="146" width="240.0" height="14" fill="#FFFFFF"/>
-  <text x="237" y="157" text-anchor="middle" class="lbl">1: findNearestPharmacies(rawCoord, time)</text>
-  <line x1="390" y1="194" x2="625" y2="194" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="427.6" y="178" width="158.79999999999998" height="14" fill="#FFFFFF"/>
-  <text x="507" y="189" text-anchor="middle" class="lbl">1.1: roundToCell(rawCoord)</text>
-  <line x1="635" y1="225" x2="875" y2="225" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="626.3" y="209" width="257.4" height="14" fill="#FFFFFF"/>
-  <text x="755" y="220" text-anchor="middle" class="lbl">1.2: ST_Contains(population_cell, rawCoord)</text>
-  <line x1="875" y1="252" x2="635" y2="252" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="649.5" y="236" width="211.0" height="14" fill="#FFFFFF"/>
-  <text x="755" y="247" text-anchor="middle" class="lbl">1.2.1: return cell_id, cellCentroid</text>
-  <polyline points="635,266 671,266 671,284 637,284" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <text x="678" y="279" class="lbl">1.3: deleteRawCoord() [KVKK]</text>
-  <line x1="625" y1="296" x2="390" y2="296" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="407.3" y="280" width="199.4" height="14" fill="#FFFFFF"/>
-  <text x="507" y="291" text-anchor="middle" class="lbl">1.4: return cell_id, cellCentroid</text>
-  <line x1="390" y1="330" x2="875" y2="330" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="503.3" y="314" width="257.4" height="14" fill="#FFFFFF"/>
-  <text x="632" y="325" text-anchor="middle" class="lbl">2: getActiveVerifiedKNN(cellCentroid, time)</text>
-  <line x1="875" y1="358" x2="390" y2="358" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="480.1" y="342" width="303.8" height="14" fill="#FFFFFF"/>
-  <text x="632" y="353" text-anchor="middle" class="lbl">2.1: return candidate pharmacies (Active, Verified)</text>
-  <line x1="390" y1="428" x2="1110" y2="428" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="627.1" y="412" width="245.79999999999998" height="14" fill="#FFFFFF"/>
-  <text x="750" y="423" text-anchor="middle" class="lbl">3: pgr_dijkstra(cellCentroid, candidates)</text>
-  <line x1="1110" y1="460" x2="390" y2="460" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="609.7" y="444" width="280.59999999999997" height="14" fill="#FFFFFF"/>
-  <text x="750" y="455" text-anchor="middle" class="lbl">3.1: return top 3 ordered by network_distance_m</text>
-  <line x1="390" y1="496" x2="875" y2="496" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="532.3" y="480" width="199.4" height="14" fill="#FFFFFF"/>
-  <text x="632" y="491" text-anchor="middle" class="lbl">4: getBusStopsWithin300m(top3Ids)</text>
-  <line x1="875" y1="524" x2="390" y2="524" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="509.1" y="508" width="245.79999999999998" height="14" fill="#FFFFFF"/>
-  <text x="632" y="519" text-anchor="middle" class="lbl">4.1: return nearby EGO bus stops &amp; routes</text>
-  <line x1="390" y1="558" x2="875" y2="558" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="459.8" y="542" width="344.4" height="14" fill="#FFFFFF"/>
-  <text x="632" y="553" text-anchor="middle" class="lbl">5: insertAccessQuery(cell_id, top1_id, dist_m, within_2km)</text>
-  <line x1="380" y1="588" x2="95" y2="588" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="88.0" y="572" width="298.0" height="14" fill="#FFFFFF"/>
-  <text x="237" y="583" text-anchor="middle" class="lbl">6: showResults(top3, distances, stops, 112 notice)</text>
-  <line x1="390" y1="640" x2="875" y2="640" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
-  <rect x="485.9" y="624" width="292.2" height="14" fill="#FFFFFF"/>
-  <text x="632" y="635" text-anchor="middle" class="lbl">3b: insertAccessQuery(cell_id, NULL, NULL, false)</text>
-  <line x1="380" y1="678" x2="95" y2="678" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <rect x="99.6" y="662" width="274.8" height="14" fill="#FFFFFF"/>
-  <text x="237" y="673" text-anchor="middle" class="lbl">4b: showWarning(check official list, call 112)</text>
+  <line x1="395" y1="128" x2="395" y2="785" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="321" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
+  <text x="395" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:QueryInterface</text>
+  <line x1="645" y1="128" x2="645" y2="785" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="571" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
+  <text x="645" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:PrivacyFilter</text>
+  <line x1="895" y1="128" x2="895" y2="785" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="821" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
+  <text x="895" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:PostGISDatabase</text>
+  <line x1="1135" y1="128" x2="1135" y2="785" stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <rect x="1061" y="76" width="148" height="38" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.3"/>
+  <text x="1135" y="99" text-anchor="middle" class="box-hdr" text-decoration="underline">:RoutingEngine</text>
+  <rect x="45" y="255" width="1155" height="505" fill="none" stroke="#000000" stroke-width="1.2"/>
+  <polygon points="45,255 93,255 93,271 83,279 45,279" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="56" y="271" class="lbl-b">alt</text>
+  <text x="112" y="272" class="lbl-b">[active verified pharmacies found]</text>
+  <line x1="45" y1="615" x2="1200" y2="615" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="112" y="633" class="lbl-b">[no active verified pharmacy found]</text>
+  <rect x="85" y="150" width="10" height="595" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="390" y="154" width="10" height="586" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="890" y="190" width="10" height="42" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="1130" y="294" width="10" height="42" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="890" y="362" width="10" height="36" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="640" y="426" width="10" height="100" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="890" y="454" width="10" height="30" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="890" y="550" width="10" height="24" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="640" y="646" width="10" height="36" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <rect x="890" y="696" width="10" height="22" fill="#DAE8FC" stroke="#000000" stroke-width="1.1"/>
+  <line x1="95" y1="162" x2="390" y2="162" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="124.0" y="146" width="236.0" height="14" fill="#FFFFFF"/>
+  <text x="242" y="157" text-anchor="middle" class="lbl">1: findNearestPharmacies(rawCoord, time)</text>
+  <line x1="400" y1="196" x2="890" y2="196" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="495.65" y="180" width="298.7" height="14" fill="#FFFFFF"/>
+  <text x="645" y="191" text-anchor="middle" class="lbl">2: getActiveVerifiedKNN(rawCoord, time) [in memory]</text>
+  <line x1="890" y1="226" x2="400" y2="226" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="495.65" y="210" width="298.7" height="14" fill="#FFFFFF"/>
+  <text x="645" y="221" text-anchor="middle" class="lbl">2.1: return candidate pharmacies (Active, Verified)</text>
+  <line x1="400" y1="300" x2="1130" y2="300" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="655.55" y="284" width="218.9" height="14" fill="#FFFFFF"/>
+  <text x="765" y="295" text-anchor="middle" class="lbl">3: pgr_dijkstra(rawCoord, candidates)</text>
+  <line x1="1130" y1="332" x2="400" y2="332" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="627.05" y="316" width="275.90000000000003" height="14" fill="#FFFFFF"/>
+  <text x="765" y="327" text-anchor="middle" class="lbl">3.1: return top 3 ordered by network_distance_m</text>
+  <line x1="400" y1="368" x2="890" y2="368" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="515.6" y="352" width="258.8" height="14" fill="#FFFFFF"/>
+  <text x="645" y="363" text-anchor="middle" class="lbl">4: getBusStopsWithin300m(top3Ids) [optional]</text>
+  <line x1="890" y1="394" x2="400" y2="394" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="524.15" y="378" width="241.70000000000002" height="14" fill="#FFFFFF"/>
+  <text x="645" y="389" text-anchor="middle" class="lbl">4.1: return nearby EGO bus stops &amp; routes</text>
+  <line x1="400" y1="430" x2="640" y2="430" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="447.6" y="414" width="144.8" height="14" fill="#FFFFFF"/>
+  <text x="520" y="425" text-anchor="middle" class="lbl">5: roundToCell(rawCoord)</text>
+  <line x1="650" y1="458" x2="890" y2="458" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="643.45" y="442" width="253.1" height="14" fill="#FFFFFF"/>
+  <text x="770" y="453" text-anchor="middle" class="lbl">5.1: ST_Contains(population_cell, rawCoord)</text>
+  <line x1="890" y1="482" x2="650" y2="482" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="706.15" y="466" width="127.7" height="14" fill="#FFFFFF"/>
+  <text x="770" y="477" text-anchor="middle" class="lbl">5.1.1: return cell_id</text>
+  <polyline points="650,494 686,494 686,512 652,512" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="693" y="507" class="lbl">5.2: deleteRawCoord() [KVKK]</text>
+  <line x1="640" y1="524" x2="400" y2="524" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="461.85" y="508" width="116.3" height="14" fill="#FFFFFF"/>
+  <text x="520" y="519" text-anchor="middle" class="lbl">5.3: return cell_id</text>
+  <line x1="400" y1="556" x2="890" y2="556" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="475.7" y="540" width="338.6" height="14" fill="#FFFFFF"/>
+  <text x="645" y="551" text-anchor="middle" class="lbl">6: insertAccessQuery(cell_id, top1_id, dist_m, within_2km)</text>
+  <line x1="390" y1="596" x2="95" y2="596" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="95.5" y="580" width="293.0" height="14" fill="#FFFFFF"/>
+  <text x="242" y="591" text-anchor="middle" class="lbl">7: showResults(top3, stops, 112 &amp; e-Devlet notice)</text>
+  <line x1="400" y1="652" x2="640" y2="652" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="444.75" y="636" width="150.5" height="14" fill="#FFFFFF"/>
+  <text x="520" y="647" text-anchor="middle" class="lbl">3b: roundToCell(rawCoord)</text>
+  <line x1="640" y1="678" x2="400" y2="678" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="410.55" y="662" width="218.9" height="14" fill="#FFFFFF"/>
+  <text x="520" y="673" text-anchor="middle" class="lbl">3b.1: return cell_id [deleteRawCoord]</text>
+  <line x1="400" y1="704" x2="890" y2="704" stroke="#000000" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="501.35" y="688" width="287.3" height="14" fill="#FFFFFF"/>
+  <text x="645" y="699" text-anchor="middle" class="lbl">4b: insertAccessQuery(cell_id, NULL, NULL, false)</text>
+  <line x1="390" y1="736" x2="95" y2="736" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <rect x="81.25" y="720" width="321.5" height="14" fill="#FFFFFF"/>
+  <text x="242" y="731" text-anchor="middle" class="lbl">5b: showWarning(check official e-Devlet list, call 112)</text>
 </svg>

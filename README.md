@@ -40,28 +40,28 @@ This number can be calculated regularly and compared between districts and night
 **Article:** Roubin, S., Holler, J., & Kedron, P. (2025). Urban-rural disparities in spatiotemporal accessibility of pharmacy care: a case study of Vermont, USA. *BMC Health Services Research*, 25, 1484. https://doi.org/10.1186/s12913-025-13653-1
 
 **What the paper found:**
-Roubin et al. (2025) studied how pharmacy access changes over space and time using an adapted E2SFCA (Enhanced Two-Step Floating Catchment Area) method. Instead of assuming every pharmacy is always open, they collected real opening hours and pharmacist numbers and calculated access hour by hour across the week. They showed that static maps make access look better than it really is. Rural areas had 28% lower access than urban areas on weekdays, and this gap got worse on weekends (31% lower on Saturday and 40% lower on Sunday). At night (between 22:00 and 07:00), almost nobody in the study area had access to a community pharmacy.
+Roubin et al. (2025) studied how pharmacy access changes over both space and time using an adapted E2SFCA (Enhanced Two-Step Floating Catchment Area) method. Instead of assuming every pharmacy is always open, they collected real opening hours and pharmacist staffing data and evaluated access across days and hours of the week. Their results showed clear urban-rural differences: rural areas had significantly lower access than urban and micropolitan areas. Access dropped sharply on Saturdays and Sundays compared to weekdays, and rural areas had proportionately bigger weekend drops than urban areas. At night, almost all residents lacked access to a community pharmacy. Overall, the paper shows that static spatial maps overestimate real-world access when operating hours are ignored.
 
 **How I used these findings in my design:**
 
 - **Separate duty table for time:** Because static pharmacy points do not show real night access, I did not put duty info directly inside the `pharmacy` table. Instead, I created a `duty_shift` table with dates, start/end hours, and status. Every search filters for shifts that are active at that time.
 - **District and night comparison:** Since the paper showed that outer areas face bigger gaps in off-hours, I included both central and outer areas (like Beytepe in Çankaya) and calculate the access rate separately for each district and night.
 - **Population and supply together (E2SFCA idea):** By storing population in 500 m cells (`population_cell`), active shifts (`duty_shift`), and road distances, the database can calculate both the 2 km coverage rate and supply-to-demand ratios like 2SFCA/E2SFCA.
-- **Checking if a pharmacy is really open:** In the paper, the authors verified opening hours directly instead of trusting websites blindly. In my database, each `duty_shift` has `source` and `verification_status` fields, and citizens can send `feedback` if they find a pharmacy closed.
+- **Checking if a pharmacy is really open:** In the paper, the authors checked real operating hours directly instead of trusting websites blindly. In my database, each `duty_shift` has `source` and `verification_status` fields, and citizens can send `feedback` if they find a pharmacy closed.
 
 ## 4. Legal Aspects
 
-- **Personal data (KVKK, Law No. 6698):** Searching for medicine at night together with an exact location is sensitive personal data. Because of this, the system does not save user accounts, names, illnesses, medicine names, or prescriptions. When a query is saved, the location is rounded to a 500 m grid cell (`cell_id`) and the exact coordinate is deleted.
-- **Official duty list:** By law, night-duty schedules are decided by the regional Chamber of Pharmacists (Ankara Eczacı Odası). This system only shows the official list and does not replace it. Users are reminded to double-check the official list.
+- **Personal data (KVKK, Law No. 6698):** Searching for medicine at night together with an exact location is sensitive personal data. Because of this, the system does not save user accounts, names, illnesses, medicine names, or prescriptions. The user's exact location is used only in memory during the search so distances stay accurate; when the query is saved to the database (`access_query`), only the 500 m grid cell (`cell_id`) is stored and the exact coordinate is deleted.
+- **Official duty list and approval process:** Under Turkish pharmacy regulations (*Eczacılar ve Eczaneler Hakkında Yönetmelik* and the *Nöbetçi Eczanelerin Belirlenmesine İlişkin Kılavuz*, ECZ-KLVZ-09), the regional **Chamber of Pharmacists** (Ankara Eczacı Odası) decides the draft list of on-duty pharmacies and submits it to the **District and Provincial Health Directorate** (*İlçe ve İl Sağlık Müdürlüğü*) for approval. The duty schedule takes effect only after the Provincial Health Directorate approves it, and the approved list is published officially through **e-Devlet**. This system only displays the approved official list and does not replace it. Users are reminded to check the official e-Devlet list.
 - **Data licenses:**
   - OpenStreetMap (pharmacies and roads): ODbL license, attribution will be given.
   - WorldPop (population): open license (CC BY 4.0), attribution will be given.
   - EGO bus stops: taken from the course dataset.
-  - Duty lists: collected manually for sample nights; no automated web scraping is used.
+  - Duty lists: sample nights are collected manually from the official **e-Devlet** on-duty pharmacy list (not scraped from news websites).
 
 ## 5. Ethical Aspects
 
-- **Privacy:** Only the minimum needed data is saved, and query locations are kept anonymous in 500 m cells.
+- **Privacy:** Only the minimum needed data is saved, and saved query locations are kept anonymous in 500 m cells.
 - **Avoiding harm from wrong info:** Wrong information at night can put a sick person in a hard situation. Each shift has a verification status, and users can report if an on-duty pharmacy was actually closed.
 - **Fairness:** The duty-load query is only for checking if shifts are spread fairly across pharmacies, not to rank or blame pharmacists.
 - **Emergencies:** This system is not for emergencies. Every search result shows a clear warning to call **112** in an emergency.
@@ -80,7 +80,7 @@ Roubin et al. (2025) studied how pharmacy access changes over space and time usi
 | Bus stops | EGO bus stop dataset | Real |
 | Population | WorldPop 100 m raster summed into 500 m hexagons | Real |
 | Road network | OpenStreetMap (for `pgRouting`) | Real |
-| Night-duty schedule | Manual sample from published lists + generated nights | Real + synthetic |
+| Night-duty schedule | Manual sample from official **e-Devlet** lists + generated nights to reach 30 days | Real + synthetic |
 | Access queries and feedback | Generated for testing | Synthetic |
 
 ## 8. Repository Structure
@@ -109,3 +109,4 @@ night-pharmacy-access/
 | W2 | 15 December | Requirements - II, ER diagram and 3 UML diagrams | Done |
 | W3 | 22 December | Database setup in PostGIS and sample queries | Next |
 | Final | 27 December | Final report (max 10 pages) | Planned |
+

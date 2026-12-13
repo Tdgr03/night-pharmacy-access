@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="790" viewBox="0 0 1240 790">
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="810" viewBox="0 0 1260 810">
   <defs>
     <style>
       text { font-family: Helvetica, Arial, sans-serif; fill: #000000; }
@@ -19,107 +19,108 @@
       <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.3"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1240" height="790" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1260" height="810" fill="#FFFFFF"/>
   <text x="35" y="34" class="diag-title">Use Case Diagram</text>
-  <rect x="195" y="55" width="830" height="705" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
+  <rect x="195" y="55" width="845" height="725" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.4"/>
   <text x="209" y="77" class="box-hdr">Night Pharmacy Access System</text>
-  <circle cx="88" cy="170" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="181" x2="88" y2="210" stroke="#000000" stroke-width="1.4"/>
-  <line x1="73" y1="191" x2="103" y2="191" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="210" x2="75" y2="228" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="210" x2="101" y2="228" stroke="#000000" stroke-width="1.4"/>
-  <text x="88" y="244" text-anchor="middle" class="lbl-b">Citizen</text>
-  <circle cx="88" cy="455" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="466" x2="88" y2="495" stroke="#000000" stroke-width="1.4"/>
-  <line x1="73" y1="476" x2="103" y2="476" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="495" x2="75" y2="513" stroke="#000000" stroke-width="1.4"/>
-  <line x1="88" y1="495" x2="101" y2="513" stroke="#000000" stroke-width="1.4"/>
-  <text x="88" y="529" text-anchor="middle" class="lbl-b">Pharmacist</text>
-  <circle cx="1135" cy="300" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="311" x2="1135" y2="340" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1120" y1="321" x2="1150" y2="321" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="340" x2="1122" y2="358" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="340" x2="1148" y2="358" stroke="#000000" stroke-width="1.4"/>
-  <text x="1135" y="374" text-anchor="middle" class="lbl-b">Ankara Chamber</text>
-  <text x="1135" y="388" text-anchor="middle" class="lbl-b">of Pharmacists</text>
-  <circle cx="1135" cy="550" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="561" x2="1135" y2="590" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1120" y1="571" x2="1150" y2="571" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="590" x2="1122" y2="608" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="590" x2="1148" y2="608" stroke="#000000" stroke-width="1.4"/>
-  <text x="1135" y="624" text-anchor="middle" class="lbl-b">Provincial Health</text>
-  <text x="1135" y="638" text-anchor="middle" class="lbl-b">Directorate</text>
-  <circle cx="1135" cy="668" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="679" x2="1135" y2="708" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1120" y1="689" x2="1150" y2="689" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="708" x2="1122" y2="726" stroke="#000000" stroke-width="1.4"/>
-  <line x1="1135" y1="708" x2="1148" y2="726" stroke="#000000" stroke-width="1.4"/>
-  <text x="1135" y="742" text-anchor="middle" class="lbl-b">EGO Transit</text>
-  <text x="1135" y="756" text-anchor="middle" class="lbl-b">Authority</text>
-  <line x1="106" y1="195" x2="242" y2="175" stroke="#000000" stroke-width="1.2"/>
-  <line x1="106" y1="210" x2="242" y2="355" stroke="#000000" stroke-width="1.2"/>
-  <line x1="106" y1="475" x2="245" y2="445" stroke="#000000" stroke-width="1.2"/>
-  <line x1="106" y1="488" x2="245" y2="520" stroke="#000000" stroke-width="1.2"/>
-  <line x1="1117" y1="318" x2="990" y2="325" stroke="#000000" stroke-width="1.2"/>
-  <line x1="1117" y1="324" x2="990" y2="412" stroke="#000000" stroke-width="1.2"/>
-  <line x1="1117" y1="330" x2="990" y2="495" stroke="#000000" stroke-width="1.2"/>
-  <line x1="1117" y1="580" x2="985" y2="595" stroke="#000000" stroke-width="1.2"/>
-  <line x1="1117" y1="695" x2="985" y2="700" stroke="#000000" stroke-width="1.2"/>
-  <line x1="462" y1="155" x2="566" y2="125" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="514" y="131" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
-  <line x1="478" y1="175" x2="564" y2="176" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="521" y="169" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
-  <line x1="566" y1="231" x2="464" y2="196" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="505" y="232" text-anchor="middle" class="lbl">&lt;&lt;extend&gt;&gt;</text>
-  <line x1="360" y1="248" x2="360" y2="207" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="398" y="232" text-anchor="middle" class="lbl">&lt;&lt;extend&gt;&gt;</text>
-  <line x1="760" y1="325" x2="709" y2="325" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="734" y="316" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
-  <line x1="725" y1="595" x2="652" y2="595" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
-  <text x="688" y="586" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
-  <ellipse cx="360" cy="175" rx="118" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="360" y="172" text-anchor="middle" class="lbl">UC-01: Find Nearest</text>
-  <text x="360" y="186" text-anchor="middle" class="lbl">On-Duty Pharmacies</text>
-  <ellipse cx="675" cy="118" rx="110" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="675" y="115" text-anchor="middle" class="lbl">Round Location to</text>
-  <text x="675" y="129" text-anchor="middle" class="lbl">500 m Cell (KVKK)</text>
-  <ellipse cx="675" cy="176" rx="110" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="675" y="173" text-anchor="middle" class="lbl">Calculate Road</text>
-  <text x="675" y="187" text-anchor="middle" class="lbl">Distance (pgRouting)</text>
-  <ellipse cx="675" cy="236" rx="110" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="675" y="233" text-anchor="middle" class="lbl">View Nearby Bus</text>
-  <text x="675" y="247" text-anchor="middle" class="lbl">Stops (&lt;= 300 m)</text>
-  <ellipse cx="360" cy="272" rx="115" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="360" y="269" text-anchor="middle" class="lbl">Show 112 &amp; Official</text>
-  <text x="360" y="283" text-anchor="middle" class="lbl">List Notice</text>
-  <ellipse cx="360" cy="355" rx="118" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="360" y="352" text-anchor="middle" class="lbl">UC-02: Report Pharmacy</text>
-  <text x="360" y="366" text-anchor="middle" class="lbl">Issue (Closed / Error)</text>
-  <ellipse cx="360" cy="445" rx="115" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="360" y="442" text-anchor="middle" class="lbl">UC-03: View Own</text>
-  <text x="360" y="456" text-anchor="middle" class="lbl">Duty Schedule</text>
-  <ellipse cx="360" cy="520" rx="115" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="360" y="517" text-anchor="middle" class="lbl">UC-04: Request</text>
-  <text x="360" y="531" text-anchor="middle" class="lbl">Shift Change</text>
-  <ellipse cx="875" cy="325" rx="115" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="875" y="322" text-anchor="middle" class="lbl">UC-05: Manage</text>
-  <text x="875" y="336" text-anchor="middle" class="lbl">Duty Schedule</text>
-  <ellipse cx="615" cy="325" rx="92" ry="22" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="615" y="322" text-anchor="middle" class="lbl">Verify Duty</text>
-  <text x="615" y="336" text-anchor="middle" class="lbl">Record</text>
-  <ellipse cx="875" cy="412" rx="115" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="875" y="409" text-anchor="middle" class="lbl">UC-06: Review Shift</text>
-  <text x="875" y="423" text-anchor="middle" class="lbl">Changes &amp; Feedback</text>
-  <ellipse cx="875" cy="495" rx="115" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="875" y="492" text-anchor="middle" class="lbl">UC-07: Check Duty</text>
-  <text x="875" y="506" text-anchor="middle" class="lbl">Load Balance (30 d)</text>
-  <ellipse cx="855" cy="595" rx="130" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="855" y="592" text-anchor="middle" class="lbl">UC-08: Generate Night</text>
-  <text x="855" y="606" text-anchor="middle" class="lbl">Access &amp; SDG Report</text>
-  <ellipse cx="530" cy="595" rx="120" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="530" y="592" text-anchor="middle" class="lbl">Identify Uncovered</text>
-  <text x="530" y="606" text-anchor="middle" class="lbl">Cells (&gt; 2 km)</text>
-  <ellipse cx="855" cy="700" rx="130" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
-  <text x="855" y="697" text-anchor="middle" class="lbl">UC-09: Evaluate Bus</text>
-  <text x="855" y="711" text-anchor="middle" class="lbl">Stop Coverage (&lt;= 300 m)</text>
+  <circle cx="88" cy="175" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="186" x2="88" y2="215" stroke="#000000" stroke-width="1.4"/>
+  <line x1="73" y1="196" x2="103" y2="196" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="215" x2="75" y2="233" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="215" x2="101" y2="233" stroke="#000000" stroke-width="1.4"/>
+  <text x="88" y="249" text-anchor="middle" class="lbl-b">Citizen</text>
+  <circle cx="88" cy="465" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="476" x2="88" y2="505" stroke="#000000" stroke-width="1.4"/>
+  <line x1="73" y1="486" x2="103" y2="486" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="505" x2="75" y2="523" stroke="#000000" stroke-width="1.4"/>
+  <line x1="88" y1="505" x2="101" y2="523" stroke="#000000" stroke-width="1.4"/>
+  <text x="88" y="539" text-anchor="middle" class="lbl-b">Pharmacist</text>
+  <circle cx="1150" cy="320" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="331" x2="1150" y2="360" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1135" y1="341" x2="1165" y2="341" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="360" x2="1137" y2="378" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="360" x2="1163" y2="378" stroke="#000000" stroke-width="1.4"/>
+  <text x="1150" y="394" text-anchor="middle" class="lbl-b">Ankara Chamber</text>
+  <text x="1150" y="408" text-anchor="middle" class="lbl-b">of Pharmacists</text>
+  <circle cx="1150" cy="520" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="531" x2="1150" y2="560" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1135" y1="541" x2="1165" y2="541" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="560" x2="1137" y2="578" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="560" x2="1163" y2="578" stroke="#000000" stroke-width="1.4"/>
+  <text x="1150" y="594" text-anchor="middle" class="lbl-b">Provincial Health</text>
+  <text x="1150" y="608" text-anchor="middle" class="lbl-b">Directorate</text>
+  <circle cx="1150" cy="680" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="691" x2="1150" y2="720" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1135" y1="701" x2="1165" y2="701" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="720" x2="1137" y2="738" stroke="#000000" stroke-width="1.4"/>
+  <line x1="1150" y1="720" x2="1163" y2="738" stroke="#000000" stroke-width="1.4"/>
+  <text x="1150" y="754" text-anchor="middle" class="lbl-b">EGO Transit</text>
+  <text x="1150" y="768" text-anchor="middle" class="lbl-b">Authority</text>
+  <line x1="106" y1="198" x2="240" y2="180" stroke="#000000" stroke-width="1.2"/>
+  <line x1="106" y1="212" x2="240" y2="365" stroke="#000000" stroke-width="1.2"/>
+  <line x1="106" y1="485" x2="243" y2="458" stroke="#000000" stroke-width="1.2"/>
+  <line x1="106" y1="498" x2="243" y2="535" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="336" x2="1008" y2="310" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="344" x2="1008" y2="392" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="352" x2="1012" y2="480" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="538" x2="1012" y2="486" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="550" x2="1008" y2="595" stroke="#000000" stroke-width="1.2"/>
+  <line x1="1132" y1="706" x2="1008" y2="712" stroke="#000000" stroke-width="1.2"/>
+  <line x1="462" y1="160" x2="569" y2="125" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="514" y="132" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
+  <line x1="476" y1="180" x2="567" y2="178" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="522" y="171" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
+  <line x1="569" y1="233" x2="464" y2="200" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="506" y="234" text-anchor="middle" class="lbl">&lt;&lt;extend&gt;&gt;</text>
+  <line x1="358" y1="210" x2="358" y2="254" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="398" y="236" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
+  <line x1="768" y1="480" x2="716" y2="480" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="742" y="471" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
+  <line x1="752" y1="595" x2="680" y2="595" stroke="#000000" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#open-arr)"/>
+  <text x="716" y="586" text-anchor="middle" class="lbl">&lt;&lt;include&gt;&gt;</text>
+  <ellipse cx="358" cy="180" rx="118" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="358" y="177" text-anchor="middle" class="lbl">UC-01: Find Nearest</text>
+  <text x="358" y="191" text-anchor="middle" class="lbl">On-Duty Pharmacies</text>
+  <ellipse cx="680" cy="118" rx="112" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="680" y="115" text-anchor="middle" class="lbl">Log Query to 500 m</text>
+  <text x="680" y="129" text-anchor="middle" class="lbl">Cell (KVKK)</text>
+  <ellipse cx="680" cy="178" rx="112" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="680" y="175" text-anchor="middle" class="lbl">Calculate Road</text>
+  <text x="680" y="189" text-anchor="middle" class="lbl">Distance (pgRouting)</text>
+  <ellipse cx="680" cy="238" rx="112" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="680" y="235" text-anchor="middle" class="lbl">View Nearby Bus</text>
+  <text x="680" y="249" text-anchor="middle" class="lbl">Stops (&lt;= 300 m)</text>
+  <ellipse cx="358" cy="280" rx="118" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="358" y="277" text-anchor="middle" class="lbl">Show 112 &amp; Official</text>
+  <text x="358" y="291" text-anchor="middle" class="lbl">e-Devlet Notice</text>
+  <ellipse cx="358" cy="365" rx="118" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="358" y="362" text-anchor="middle" class="lbl">UC-02: Report Pharmacy</text>
+  <text x="358" y="376" text-anchor="middle" class="lbl">Issue (Closed / Error)</text>
+  <ellipse cx="358" cy="458" rx="115" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="358" y="455" text-anchor="middle" class="lbl">UC-03: View Own</text>
+  <text x="358" y="469" text-anchor="middle" class="lbl">Duty Schedule</text>
+  <ellipse cx="358" cy="535" rx="115" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="358" y="532" text-anchor="middle" class="lbl">UC-04: Request</text>
+  <text x="358" y="546" text-anchor="middle" class="lbl">Shift Change</text>
+  <ellipse cx="890" cy="310" rx="118" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="890" y="307" text-anchor="middle" class="lbl">UC-07: Check Duty</text>
+  <text x="890" y="321" text-anchor="middle" class="lbl">Load Balance (30 d)</text>
+  <ellipse cx="890" cy="392" rx="118" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="890" y="389" text-anchor="middle" class="lbl">UC-06: Review Shift</text>
+  <text x="890" y="403" text-anchor="middle" class="lbl">Changes &amp; Feedback</text>
+  <ellipse cx="890" cy="480" rx="122" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="890" y="477" text-anchor="middle" class="lbl">UC-05: Prepare &amp; Approve</text>
+  <text x="890" y="491" text-anchor="middle" class="lbl">Duty Schedule</text>
+  <ellipse cx="622" cy="480" rx="92" ry="22" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="622" y="477" text-anchor="middle" class="lbl">Verify Duty</text>
+  <text x="622" y="491" text-anchor="middle" class="lbl">Record</text>
+  <ellipse cx="880" cy="595" rx="128" ry="28" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="880" y="592" text-anchor="middle" class="lbl">UC-08: Generate Night</text>
+  <text x="880" y="606" text-anchor="middle" class="lbl">Access &amp; SDG Report</text>
+  <ellipse cx="560" cy="595" rx="118" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="560" y="592" text-anchor="middle" class="lbl">Identify Uncovered</text>
+  <text x="560" y="606" text-anchor="middle" class="lbl">Cells (&gt; 2 km)</text>
+  <ellipse cx="880" cy="712" rx="128" ry="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="880" y="709" text-anchor="middle" class="lbl">UC-09: Evaluate Bus</text>
+  <text x="880" y="723" text-anchor="middle" class="lbl">Stop Coverage (&lt;= 300 m)</text>
 </svg>
