@@ -1,0 +1,81 @@
+    table_name     | row_count | synthetic_rows 
+-------------------+-----------+----------------
+ access_query      |       500 |            500
+ bus_stop          |      2370 |              0
+ duty_shift        |       409 |            383
+ feedback          |       250 |            250
+ pharmacy          |       767 |              0
+ pharmacy_bus_stop |      8951 |              0
+ population_cell   |      3426 |              0
+ road_edge         |     51233 |              0
+(8 rows)
+
+ pharmacy_id |  pharmacy_name   | district |             address              | straight_distance_m | network_distance_m | within_2km | bus_stops_300m |                                                    nearest_bus_stops                                                     |                         legal_notice                         
+-------------+------------------+----------+----------------------------------+---------------------+--------------------+------------+----------------+--------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------
+         413 | Özek Eczanesi    | Çankaya  | Çankaya, Ankara                  |              2027.4 |             3921.9 | f          |              2 | 12947 - Beytepe Mh. Kanuni Sultan Süleyman Blv.Çankaya [584] (7 m); 12946 - Beytepe Mh. Kanuni Sultan Süleyman Blv.Çanka | Verify with official e-Devlet list. Call 112 in emergencies.
+         765 | Berilya Eczanesi | Çankaya  | ÜMİTKÖY MAH. 2494. CAD. NO:70/12 |              4220.7 |             6945.5 | f          |              3 | 10416 - Mutlukent Mh.2432.Cd.Çankaya [570,570-1] (197 m); 10411 - Mutlukent Mh.2432.Cd.Çankaya [570,570-1] (280 m); 1040 | Verify with official e-Devlet list. Call 112 in emergencies.
+         479 | Taşkent Eczanesi | Çankaya  | Çankaya, Ankara                  |              7079.8 |            12412.1 | f          |              6 | 10909 - Gökkuşağı Mh.1164.Cd.Çankaya [263-4,481-1,481-6] (45 m); 10918 - Huzur Mh.Cevizlidere Cd.Çankaya [263-4,481-2,48 | Verify with official e-Devlet list. Call 112 in emergencies.
+(3 rows)
+
+  district   | uncovered_populated_cells | uncovered_population | max_cell_population 
+-------------+---------------------------+----------------------+---------------------
+ Çankaya     |                       664 |               328164 |                2417
+ Yenimahalle |                       436 |               285577 |                4918
+(2 rows)
+
+ shift_date |   data_origin   |  district   | populated_cells | covered_cells | total_pop | covered_pop | access_rate_pct 
+------------+-----------------+-------------+-----------------+---------------+-----------+-------------+-----------------
+ 2026-12-14 | Synthetic       | Çankaya     |             972 |           343 |    745381 |      388616 |           52.14
+ 2026-12-14 | Synthetic       | Yenimahalle |             649 |           179 |    506803 |      206699 |           40.78
+ 2026-12-15 | Synthetic       | Çankaya     |             972 |           260 |    745381 |      325202 |           43.63
+ 2026-12-15 | Synthetic       | Yenimahalle |             649 |           152 |    506803 |      148965 |           29.39
+ 2026-12-16 | Synthetic       | Çankaya     |             972 |           246 |    745381 |      369642 |           49.59
+ 2026-12-16 | Synthetic       | Yenimahalle |             649 |           166 |    506803 |      189548 |           37.40
+ 2026-12-17 | Synthetic       | Çankaya     |             972 |           256 |    745381 |      391240 |           52.49
+ 2026-12-17 | Synthetic       | Yenimahalle |             649 |           185 |    506803 |      203132 |           40.08
+ 2026-12-18 | Synthetic       | Çankaya     |             972 |           294 |    745381 |      391326 |           52.50
+ 2026-12-18 | Synthetic       | Yenimahalle |             649 |           163 |    506803 |      183469 |           36.20
+ 2026-12-19 | Real (e-Devlet) | Çankaya     |             972 |           308 |    745381 |      417217 |           55.97
+ 2026-12-19 | Real (e-Devlet) | Yenimahalle |             649 |           213 |    506803 |      221226 |           43.65
+ 2026-12-20 | Real (e-Devlet) | Çankaya     |             972 |           290 |    745381 |      436424 |           58.55
+ 2026-12-20 | Real (e-Devlet) | Yenimahalle |             649 |           210 |    506803 |      224232 |           44.24
+(14 rows)
+
+  district   | total_pharmacies | pharmacies_with_duty | total_valid_shifts | min_shifts_among_active | max_shifts | avg_shifts_all | stddev_shifts 
+-------------+------------------+----------------------+--------------------+-------------------------+------------+----------------+---------------
+ Çankaya     |              534 |                  238 |                261 |                       1 |          2 |           0.49 |          0.58
+ Yenimahalle |              233 |                  104 |                116 |                       1 |          2 |           0.50 |          0.59
+(2 rows)
+
+ pharmacy_id |  pharmacy_name   |  district   |             address             |                 nearest_ego_stop                  | nearest_stop_distance_m 
+-------------+------------------+-------------+---------------------------------+---------------------------------------------------+-------------------------
+         461 | Viola Eczanesi   | Çankaya     | Çankaya, Ankara                 | 11348 - Yukarı Dikmen Mh.Turan Güneş Blv.Çankaya  |                   460.6
+         341 | Panora Eczanesi  | Çankaya     | Çankaya, Ankara                 | 11360 - -                                         |                   381.1
+          33 | Eczane Orkide    | Çankaya     | Çankaya, Ankara                 | 12264 - Güvenevler Mh.Farabi Sk.Çankaya           |                   314.0
+         767 | Ayçiçek Eczanesi | Yenimahalle | DEMETGÜL MAH. 418. CAD. NO:14/A | 20641 - 25 Mart Mh.Şht.Cem Ersever Cd.Yenimahalle |                   313.3
+(4 rows)
+
+ shift_id | shift_date |    pharmacy_name     |  district   | current_shift_status | closed_reports | open_tickets | resolved_tickets |  first_report_time  
+----------+------------+----------------------+-------------+----------------------+----------------+--------------+------------------+---------------------
+      313 | 2026-12-14 | Serdar Eczanesi      | Çankaya     | Reassigned           |              3 |            0 |                3 | 2026-12-14 20:13:00
+      271 | 2026-12-11 | Berilya Eczanesi     | Çankaya     | Cancelled            |              3 |            0 |                3 | 2026-12-11 22:20:00
+      203 | 2026-12-06 | Levent Eczanesi      | Çankaya     | Reassigned           |              3 |            0 |                3 | 2026-12-06 20:32:00
+      176 | 2026-12-04 | Bereket Eczanesi     | Yenimahalle | Cancelled            |              3 |            0 |                3 | 2026-12-04 20:49:00
+      108 | 2026-11-29 | Durum Eczanesi       | Çankaya     | Cancelled            |              3 |            0 |                3 | 2026-11-29 20:36:00
+       54 | 2026-11-25 | Hayat Ağacı Eczanesi | Çankaya     | Cancelled            |              3 |            0 |                3 | 2026-11-25 20:06:00
+      383 | 2026-12-19 | Eczane Fikret        | Çankaya     | UnderReview          |              2 |            1 |                0 | 2026-12-19 21:15:00
+      355 | 2026-12-17 | Özge Eczanesi        | Çankaya     | Cancelled            |              2 |            0 |                2 | 2026-12-17 22:41:00
+      285 | 2026-12-12 | Belit Eczanesi       | Çankaya     | Reassigned           |              2 |            0 |                2 | 2026-12-12 22:09:00
+      278 | 2026-12-12 | Tohum                | Çankaya     | Completed            |              2 |            0 |                2 | 2026-12-12 21:40:00
+      244 | 2026-12-09 | Çetin Eczanesi       | Çankaya     | Reassigned           |              2 |            0 |                2 | 2026-12-09 20:41:00
+      217 | 2026-12-07 | Betül Önder Eczanesi | Çankaya     | Cancelled            |              2 |            0 |                2 | 2026-12-07 21:25:00
+       81 | 2026-11-27 | Gaziler Eczanesi     | Çankaya     | Reassigned           |              2 |            0 |                2 | 2026-11-27 20:30:00
+      369 | 2026-12-18 | Vita Eczanesi        | Çankaya     | Reassigned           |              1 |            0 |                1 | 2026-12-18 20:13:00
+      366 | 2026-12-18 | Kağan Eczanesi       | Yenimahalle | Completed            |              1 |            0 |                1 | 2026-12-18 23:20:00
+      349 | 2026-12-17 | Soysal Eczanesi      | Çankaya     | Completed            |              1 |            0 |                0 | 2026-12-17 21:58:00
+      350 | 2026-12-17 | Halide Eczanesi      | Çankaya     | Completed            |              1 |            0 |                1 | 2026-12-17 20:58:00
+      331 | 2026-12-16 | Eczane #379          | Çankaya     | Completed            |              1 |            0 |                0 | 2026-12-16 20:36:00
+      330 | 2026-12-16 | Emek Eczanesi        | Çankaya     | Completed            |              1 |            0 |                0 | 2026-12-16 23:47:00
+      341 | 2026-12-16 | Gerek Eczanesi       | Çankaya     | Reassigned           |              1 |            0 |                1 | 2026-12-16 23:37:00
+(20 rows)
+

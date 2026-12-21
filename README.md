@@ -26,14 +26,14 @@ In this project, I design a GIS database system that:
 | SDG | Target / Indicator | How this system helps |
 |---|---|---|
 | **SDG 3** Good Health and Well-being | **Target 3.8** - Access to essential health services and medicines for everyone.<br>**Indicator 3.8.1** - Coverage of essential health services. | Measures how well people can reach pharmacy services outside normal working hours. |
-| | **Indicator 3.b.3** - Share of health facilities with essential medicines available. | Checks if a pharmacy that gives out medicines is actually reachable at night. |
-| **SDG 11** Sustainable Cities and Communities | **Indicator 11.2.1** - Share of population with good access to public transport. | Connects on-duty pharmacies with nearby EGO bus stops to see if people without a car can reach them. |
+| | **Indicator 3.b.3 (indirect)** - Share of health facilities with essential medicines available. | Indirect link: 3.b.3 measures medicine availability inside facilities, while this system checks whether a pharmacy is reachable at night. |
+| **SDG 11** Sustainable Cities and Communities | **Indicator 11.2.1** - Share of population with good access to public transport (official UN threshold: 500 m walking distance). | Links on-duty pharmacies to EGO bus stops using straight-line distance in `EPSG:32636` (300 m stricter check in Q5, compared with 500 m in the report). |
 
 **Local indicator measured by the system:**
 
 > **Night-time pharmacy access rate** = percentage of the population living within 2 km (road network distance) of at least one on-duty pharmacy, calculated for each district and each night.
 
-This number can be calculated regularly and compared between districts and nights, which directly supports monitoring SDG 3.8 at the local level.
+Query `Q3` recalculates this rate per district and per night whenever a new duty list is loaded.
 
 ## 3. Literature Review (Scopus Article)
 
@@ -65,12 +65,13 @@ Roubin et al. (2025) studied how pharmacy access changes over both space and tim
 - **Avoiding harm from wrong info:** Wrong information at night can put a sick person in a hard situation. Each shift has a verification status, and users can report if an on-duty pharmacy was actually closed.
 - **Fairness:** The duty-load query is only for checking if shifts are spread fairly across pharmacies, not to rank or blame pharmacists.
 - **Emergencies:** This system is not for emergencies. Every search result shows a clear warning to call **112** in an emergency.
-- **Equal access:** Access results are looked at together with population counts, so crowded areas with poor night coverage are clearly visible.
+- **Equal access:** Access results are looked at together with population counts, so crowded areas with poor night coverage stand out in maps and tables.
 
 ## 6. Scope and Limitations
 
 - **Included:** pharmacy locations, night-duty schedule, population grid, EGO bus stops, road network distance, and user feedback about closed pharmacies.
-- **Not included:** prescriptions, medicine stock, hospital emergency rooms, live traffic, and live bus arrival times.
+- **Not included:** prescriptions, medicine stock, hospital emergency rooms, live traffic, and bus timetable (GTFS) data.
+- **Note on EGO bus stops at night:** Duty hours run from 19:00 to 08:30 (and all day on Sundays), so regular EGO bus lines still operate during the evening (19:00-24:00) and early morning (06:00-08:30). However, most bus lines in Ankara stop running between 00:00 and 06:00. Because the EGO dataset only includes static stop locations and route codes (no GTFS schedules), the 300 m straight-line check measures physical stop infrastructure instead of post-midnight bus frequency. Adding GTFS night-line schedules is planned for future work.
 
 ## 7. Planned Data Sources
 
@@ -96,9 +97,21 @@ night-pharmacy-access/
 │   ├── use_case_diagram.*       Use-case diagram (.drawio, .svg, .png)
 │   ├── state_machine_diagram.*  State-machine diagram for DutyShift (.drawio, .svg, .png)
 │   └── sequence_diagram.*       Sequence diagram for nearest pharmacy search (.drawio, .svg, .png)
-├── data/                        Raw and cleaned datasets (W3)
-├── sql/                         Schema, sample records and SQL queries (W3)
-└── report/                      Final report (max 10 pages)
+├── data/
+│   └── processed/               Clipped real GIS layers (pharmacies, EGO stops, 500 m hex grid, roads) (W3)
+├── qgis/
+│   └── night_pharmacy_access.qgz QGIS project connected to local PostGIS database gece_eczane (no saved password)
+├── sql/
+│   ├── README.md                Database setup steps, row counts and query findings (W3)
+│   ├── schema.sql               PostGIS + pgRouting table definitions and indexes (W3)
+│   ├── load_real_layers.sql     Loader for real OSM, EGO and WorldPop layers (W3)
+│   ├── seed_operational_data.sql 2 real e-Devlet nights + 28 synthetic nights, queries and feedback (W3)
+│   ├── queries.sql              Row check + Q1-Q6 spatial and analytical queries (W3)
+│   └── query_results.txt        Live PostgreSQL 18 / PostGIS 3.6 / pgRouting 4.0.1 output (W3)
+└── report/
+    ├── GMT352_Final_Report_Talha_Dogru_2220674012.pdf  Final report (9 pages, ready for submission)
+    ├── final_report.html                               Editable HTML source (opens in browser or Word)
+    └── figures/                                        19 Dec access map and 7-night SDG chart (PNG)
 ```
 
 ## 9. Schedule
@@ -107,6 +120,6 @@ night-pharmacy-access/
 |---|---|---|---|
 | W1 | 8 December | GitHub repo, SDGs, Scopus paper, problem definition, legal/ethical notes, Requirements - I | Done |
 | W2 | 15 December | Requirements - II, ER diagram and 3 UML diagrams | Done |
-| W3 | 22 December | Database setup in PostGIS and sample queries | Next |
-| Final | 27 December | Final report (max 10 pages) | Planned |
+| W3 | 22 December | Database setup in PostGIS and sample queries | Done |
+| Final | 27 December | Final report (max 10 pages) | Done (9 pages) |
 

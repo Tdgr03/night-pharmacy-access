@@ -14,7 +14,7 @@ Every night between **19:00 and 08:30**, only a small group of pharmacies are on
 
 1. **Pharmacies and night shifts:** Each pharmacy has a fixed point location, name, address, phone, and district. Over time, a pharmacy gets many night shifts (`duty_shift`). Each shift stores the date, start and end time, current status, data source, and verification status.
 2. **Population grid:** WorldPop 100 m population data is summed into **500 m hexagonal cells** (`population_cell`). Each cell stores its district and estimated population.
-3. **Bus stops:** EGO bus stops (`bus_stop`) are linked to nearby pharmacies using a many-to-many table (`pharmacy_bus_stop`) that keeps the walking distance. This makes it easy to check public transport access.
+3. **Bus stops:** EGO bus stops (`bus_stop`) are linked to nearby pharmacies using a many-to-many table (`pharmacy_bus_stop`) storing straight-line distance in `EPSG:32636` up to 500 m.
 4. **Road network:** Nearest-pharmacy searches and 2 km coverage areas use road network distance (from OpenStreetMap and `pgRouting`) instead of only straight-line distance.
 5. **User queries and feedback:** When a citizen searches for an open pharmacy, their real coordinate is used only in memory to calculate accurate distances. Before saving the log (`access_query`), the location is matched to a 500 m `population_cell` (`cell_id`) and the exact coordinate is deleted. No name, user ID, exact coordinate, illness, or medicine is saved. Citizens can also send simple feedback (`feedback`, such as "closed" or "wrong location") for a duty shift so it can be checked.
 
@@ -48,7 +48,7 @@ Every night between **19:00 and 08:30**, only a small group of pharmacies are on
 | **FR-02** | The system must store duty shifts linked to a pharmacy, with date, start time, end time, status, source, and verification status, and only allow publishing after Provincial Health Directorate approval. | Chamber of Pharmacists, Provincial Health Directorate |
 | **FR-03** | For a given location and time, the system must return only shifts that are `Active` and `Verified`. | Citizen |
 | **FR-04** | The system must find the 3 nearest active, verified on-duty pharmacies from the user's location (in memory) using road network distance (KNN filter first, then `pgRouting` shortest path). | Citizen |
-| **FR-05** | For each recommended pharmacy, the system can optionally show nearby EGO bus stops within 300 m walking distance and their bus route codes when the citizen requests transit info. | Citizen |
+| **FR-05** | For each recommended pharmacy, the system can optionally show nearby EGO bus stops within 300 m straight-line distance and their bus route codes when the citizen requests transit info. | Citizen |
 | **FR-06** | For any selected night, the system must find all 500 m population cells farther than 2 km (road distance) from active pharmacies and sum their total population. | Provincial Health Directorate |
 | **FR-07** | The system must calculate the local SDG 3.8 indicator (percentage of district population within 2 km road distance of an active on-duty pharmacy) for each district and night. | Provincial Health Directorate |
 | **FR-08** | The system must count how many shifts each pharmacy worked in a chosen date range (for example 30 days) to check duty balance. | Chamber of Pharmacists |
@@ -174,7 +174,7 @@ Every night between **19:00 and 08:30**, only a small group of pharmacies are on
   1. Analyst selects the 7-night week and the 2 km road distance threshold.
   2. For each night, the system takes active verified pharmacies and checks which `population_cell` hexagons are within 2 km on the road network (evaluating night by night, following Roubin et al., 2025).
   3. The system calculates covered population, uncovered population, and the **Night-time pharmacy access rate** (`covered_pop / total_pop * 100`) per district and per night.
-  4. Uncovered cells are ordered by population so the biggest gaps are easy to see.
+  4. Uncovered cells are ordered by population so the largest gaps appear first.
 - **Result:** District-by-night SDG 3.8 report and a list of underserved cells.
 
 #### UC-09: Evaluate Bus Stop Coverage
@@ -184,8 +184,8 @@ Every night between **19:00 and 08:30**, only a small group of pharmacies are on
 - **Main Steps:**
   1. EGO planner picks a night or the full week and uses the 300 m threshold.
   2. The system joins active `duty_shift` rows with `pharmacy_bus_stop` and finds pharmacies with zero bus stops within 300 m.
-  3. The system lists those pharmacies, their district, and the distance to the closest stop.
-- **Result:** EGO gets a clear list of on-duty pharmacies with weak bus access.
+  3. The system lists those pharmacies, their district, and the straight-line distance to the closest stop.
+- **Result:** EGO gets a list of on-duty pharmacies with weak bus stop proximity.
 
 ---
 
@@ -223,8 +223,8 @@ The database has **7 tables** (6 main entities + 1 link table for the many-to-ma
 ## 7. Main Assumptions
 
 1. **2 km road distance:** Used as a practical night access limit for someone without a car (about 25-30 minutes walking or a short ride). It is an analysis choice for this project, not an official medical standard.
-2. **300 m bus stop distance:** Commonly used walking distance to a bus stop in city planning (fits SDG 11.2.1).
-3. **500 m hexagons:** Hexagons fit WorldPop 100 m raster aggregation well and are wide enough to hide a person's exact home address in stored logs (KVKK), while real coordinates stay only in memory during routing so distance rankings stay accurate.
-4. **Real vs. synthetic records:** Real OSM, EGO, WorldPop, and sampled official e-Devlet duty lists are used first. Extra generated rows needed to reach 200 rows per table are marked with `is_synthetic` so results stay honest.
+2. **300 m bus stop distance and night schedules:** The official UN SDG 11.2.1 indicator uses a 500 m street-network walking distance to a transit stop. In this project, `pharmacy_bus_stop` stores straight-line distance (`EPSG:32636`) up to 500 m, and Q5 applies a stricter 300 m cutoff to highlight on-duty pharmacies farthest from stops. Regular EGO services run during a large part of the 19:00-08:30 duty window (especially 19:00-24:00 and 06:00-08:30, plus all day on Sundays), but most routes stop between 00:00 and 06:00. Since our EGO dataset has static stop locations and route codes without GTFS timetables, this check evaluates physical stop proximity instead of post-midnight bus frequency.
+3. **500 m hexagons:** Hexagons fit WorldPop 100 m raster aggregation well and are wide enough to hide a person's home address in stored logs (KVKK), while real coordinates stay only in memory during routing so distance rankings stay consistent.
+4. **Real vs. synthetic records:** Real OSM, EGO, WorldPop, and sampled official e-Devlet duty lists are used first. Extra generated rows needed to reach 200 rows per table are marked with `is_synthetic = TRUE` so real and synthetic rows stay separate in queries.
 5. **E2SFCA option:** Even though the main report uses a simple 2 km threshold so it is easy to read, keeping `population_cell`, active `duty_shift`, and road distances in the same database allows calculating an E2SFCA score (like Roubin et al., 2025) later without changing the tables.
 

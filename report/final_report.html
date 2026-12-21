@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GMT 352 Final Project Report - Night Pharmacy Access</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14.5mm 15mm 15.5mm 15mm;
+    @bottom-left {
+      content: "GMT 352 Geographical Information Systems - Final Project | Talha Doğru (2220674012)";
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #555;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      font-size: 8pt;
+      color: #555;
+    }
+  }
+  body {
+    font-family: Calibri, Arial, Helvetica, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.36;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+  }
+  .header-block {
+    border-bottom: 2px solid #1B3A57;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+  }
+  .uni {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #1B3A57;
+    letter-spacing: 0.3px;
+  }
+  h1.doc-title {
+    font-size: 15.5pt;
+    color: #111;
+    margin: 3px 0 5px 0;
+    line-height: 1.2;
+  }
+  .meta {
+    font-size: 8.8pt;
+    color: #333;
+  }
+  .meta a {
+    color: #1B3A57;
+    text-decoration: none;
+  }
+  h2 {
+    font-size: 11.4pt;
+    color: #1B3A57;
+    border-bottom: 1px solid #C5D3E0;
+    padding-bottom: 2px;
+    margin: 10px 0 5px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    color: #222;
+    margin: 7px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 5.5px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 2px 0 6px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 8.4pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #B5C2CE;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #E8F0F8;
+    color: #1B3A57;
+    font-weight: 700;
+  }
+  td.num, th.num {
+    text-align: right;
+  }
+  .fig {
+    margin: 4px 0 6px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #D0D7DE;
+  }
+  .fig-cap {
+    font-size: 8.3pt;
+    color: #333;
+    margin-top: 2.5px;
+    text-align: center;
+  }
+  .callout {
+    background: #F4F8FB;
+    border-left: 3px solid #1B3A57;
+    padding: 5px 9px;
+    margin: 5px 0 7px 0;
+    font-size: 9pt;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.2pt;
+    background: #F2F4F6;
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.5pt;
+    line-height: 1.25;
+    background: #F7F9FB;
+    border: 1px solid #D0D7DE;
+    padding: 4px 7px;
+    margin: 3px 0 7px 0;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .two-col {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .two-col > div {
+    flex: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-block">
+  <div class="uni">HACETTEPE UNIVERSITY | FACULTY OF ENGINEERING | DEPARTMENT OF GEOMATICS ENGINEERING</div>
+  <h1 class="doc-title">Night Pharmacy Access: GIS-Based Night-Time Accessibility to On-Duty Pharmacies in Ankara</h1>
+  <div class="meta">
+    <b>Course:</b> GMT 352 Geographical Information Systems (Instructor: Dr. Berk Anbaroğlu) &nbsp;|&nbsp;
+    <b>Student:</b> Talha Doğru (2220674012) &nbsp;|&nbsp;
+    <b>Date:</b> December 2026<br>
+    <b>GitHub Repository:</b> <a href="https://github.com/Tdgr03/night-pharmacy-access">https://github.com/Tdgr03/night-pharmacy-access</a>
+  </div>
+</div>
+
+<h2>1. Problem Definition and UN Sustainable Development Goals (SDGs)</h2>
+<p>
+  When a resident needs medicine between 19:00 and 08:30 (or on Sundays), regular pharmacies are closed and the only option is an on-duty pharmacy (<i>nöbetçi eczane</i>). The duty list changes every night, and only a small set of pharmacies stay open across Ankara. For people without a car, such as elderly residents, students in dormitories, or parents with sick children, the nearest open pharmacy can be several km away. Official portals currently publish the duty schedule only as a list of names and addresses. They do not show which neighborhoods are far from open pharmacies on a given night, how many residents are affected, or how evenly shifts are distributed.
+</p>
+<p>
+  In this project, I design and build a PostGIS and <code>pgRouting</code> spatial database for <b>Çankaya</b> and <b>Yenimahalle</b> districts in Ankara. These two districts include both central urban neighborhoods and outer areas such as Beytepe. The system answers four questions: (1) which 3 active, verified on-duty pharmacies are closest along the road network tonight, (2) which areas and how many people fall outside a 2 km road distance, (3) how monthly duty counts are distributed across pharmacies, and (4) which on-duty pharmacies have no nearby EGO bus stop.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:20%;">UN SDG</th>
+      <th style="width:36%;">Target / Indicator</th>
+      <th style="width:44%;">Contribution of This System</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>SDG 3</b><br>Good Health and Well-being</td>
+      <td><b>Target 3.8 / Indicator 3.8.1:</b> Coverage of essential health services.<br><b>Indicator 3.b.3 (indirect):</b> Health facilities with essential medicines available.</td>
+      <td>Measures spatial access to pharmacies outside regular working hours, per district and per night. The link to 3.b.3 is indirect, since 3.b.3 measures medicine stock inside facilities while this system measures physical reachability.</td>
+    </tr>
+    <tr>
+      <td><b>SDG 11</b><br>Sustainable Cities</td>
+      <td><b>Indicator 11.2.1:</b> Proportion of population with convenient access to public transport (official threshold: 500 m walking distance).</td>
+      <td>Links on-duty pharmacies to EGO bus stops using straight-line distance in <code>EPSG:32636</code>. I use a stricter 300 m threshold in Q5 to spot pharmacies farthest from stops, and compare this with the 500 m official threshold in Section 7.3.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>Local SDG 3.8 Indicator:</b> <i>Night-time pharmacy access rate</i> = percentage of district population living within <b>2 km road-network distance</b> of at least one active, verified on-duty pharmacy, calculated per district and per night. Whenever a new duty list is loaded into PostGIS, query <code>Q3</code> recalculates this rate across districts and nights in a single run.
+</div>
+
+<h2>2. Literature Review (Scopus Article) and Design Integration</h2>
+<p>
+  <b>Selected Scopus Article:</b> Roubin, S., Holler, J., &amp; Kedron, P. (2025). Urban-rural disparities in spatiotemporal accessibility of pharmacy care: a case study of Vermont, USA. <i>BMC Health Services Research</i>, 25, 1484. <code>https://doi.org/10.1186/s12913-025-13653-1</code>
+</p>
+<p>
+  Roubin et al. (2025) examined how community pharmacy access changes over space and time in Vermont using an adapted Enhanced Two-Step Floating Catchment Area (E2SFCA) model. In their Methods, they surveyed pharmacies by phone to check real operating hours and pharmacist staffing and corrected inaccurate online listings. Their results showed significantly lower access in rural towns compared to urban and micropolitan towns, sharp weekend drops with larger declines in rural areas, and almost no nighttime pharmacy access anywhere in the state. Based on these findings, treating all pharmacy locations as static always-open points gives an overly optimistic picture of real-world access.
+</p>
+<p>
+  I used these findings in four ways in my design. First, pharmacy availability is separated from static <code>pharmacy</code> points into a <code>duty_shift</code> table with dates, start/end timestamps, and status, so every query filters by active time window. Second, because Vermont's urban-rural gap corresponds locally in Ankara to central neighborhoods versus peripheral zones (such as Beytepe and outer Yenimahalle), the study area covers both and computes the access rate per district and per night. Third, keeping gridded population (<code>population_cell</code>), active shifts (<code>duty_shift</code>), and road distances in the same database allows computing a basic 2SFCA/E2SFCA score assuming equal pharmacy capacity; incorporating pharmacist staffing per shift would only require one extra column in <code>duty_shift</code>. Fourth, following the authors' finding that online hours can be wrong, each <code>duty_shift</code> stores <code>source</code> and <code>verification_status</code>, and citizens can flag a closed pharmacy in the <code>feedback</code> table.
+</p>
+
+<h2>3. Mini-World, Legal and Ethical Aspects, Stakeholders and Requirements</h2>
+<h3>3.1 Mini-World Scope</h3>
+<p>
+  The mini-world covers Çankaya (450.9 km<sup>2</sup>) and Yenimahalle (232.6 km<sup>2</sup>) during night-duty hours (19:00-08:30, plus daytime shifts on weekends). Seven nights (14-20 Dec 2026) are used for night-by-night accessibility mapping, and a 30-day window (22 Nov - 21 Dec 2026) is stored for monthly shift counts. Prescriptions, medicine stock, hospital emergency rooms, live traffic, and bus timetables (GTFS) are out of scope. I kept <code>district</code> as a text column inside <code>pharmacy</code> and <code>population_cell</code> because there are only 2 districts in the study area (25 in Ankara), while the project rules require at least 200 rows per table.
+</p>
+
+<h3>3.2 Legal and Ethical Aspects</h3>
+<p>
+  Under Turkey's Personal Data Protection Law (KVKK, Law No. 6698, Article 6), health information is a special category of personal data. While a map search by itself is not health data, combining an exact residential coordinate with a nighttime pharmacy search can reveal sensitive health details. Therefore, the system stores no user accounts, names, illnesses, medicines, or prescriptions. During a search, the user's coordinate (<code>rawCoord</code>) stays only in memory during routing; before logging to <code>access_query</code>, it is mapped to a 500 m hexagon (<code>cell_id</code>) and the raw coordinate is deleted.
+</p>
+<p>
+  Under Turkish pharmacy regulations (14 March 2023 amendment to <i>Eczacılar ve Eczaneler Hakkında Yönetmelik</i> and guide ECZ-KLVZ-09), the Ankara Chamber of Pharmacists prepares the draft duty schedule and submits it to the District and Provincial Health Directorate for approval. The approved list is published officially on <b>e-Devlet</b>. This system only displays the approved list, reminds users to check e-Devlet, and shows a warning to call <b>112</b> in emergencies. All external datasets follow their licenses: OpenStreetMap (ODbL), WorldPop (CC BY 4.0), EGO bus stops (course dataset), and manual samples from official e-Devlet lists (no web scraping). Duty counts are used to inspect scheduling balance, not to rank pharmacists, and synthetic rows are marked with <code>is_synthetic = TRUE</code>.
+</p>
+
+<h3>3.3 Stakeholders (Actors) and System Usage</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%;">Stakeholder</th>
+      <th style="width:26%;">Role in Mini-World</th>
+      <th style="width:52%;">How the System Serves Them (Linked Use Cases)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Citizen</b></td>
+      <td>Needs medicine at night, often without a car.</td>
+      <td>Finds the 3 closest active, verified pharmacies with road distances and optional nearby EGO bus stops (<code>UC-01</code>); reports closed or wrong-location pharmacies (<code>UC-02</code>).</td>
+    </tr>
+    <tr>
+      <td><b>Pharmacist</b></td>
+      <td>Operates a pharmacy and covers assigned shifts.</td>
+      <td>Views own upcoming and past duty shifts (<code>UC-03</code>); submits a shift-change request when unable to cover a night (<code>UC-04</code>).</td>
+    </tr>
+    <tr>
+      <td><b>Ankara Chamber of Pharmacists</b></td>
+      <td>Prepares draft duty lists and monitors compliance.</td>
+      <td>Enters and verifies draft schedules for Directorate approval (<code>UC-05</code>); reviews shift changes and citizen "closed" feedback (<code>UC-06</code>); checks 30-day duty counts (<code>UC-07</code>).</td>
+    </tr>
+    <tr>
+      <td><b>Provincial Health Directorate</b></td>
+      <td>Approves official lists (e-Devlet) and monitors SDG 3.8.</td>
+      <td>Approves draft duty schedules before publication (<code>UC-05</code>); generates district-by-night access and uncovered population reports (<code>UC-08</code>).</td>
+    </tr>
+    <tr>
+      <td><b>EGO Transit Authority</b></td>
+      <td>Plans bus routes and stops in Ankara.</td>
+      <td>Identifies active on-duty pharmacies lacking an EGO bus stop within 300 m straight-line distance (<code>UC-09</code>, SDG 11.2.1).</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3.4 Summary of Requirements (Requirements I &amp; II)</h3>
+<p>
+  Full Requirements I and II (12 functional requirements <code>FR-01</code> to <code>FR-12</code>, 8 non-functional requirements <code>NFR-01</code> to <code>NFR-08</code>, and 9 use-case specifications) are in <code>docs/requirements.md</code>. All geometries are stored in WGS 84 (<code>EPSG:4326</code>), while metric distance and buffer operations use <code>EPSG:32636</code> (UTM zone 36N for Ankara) with GiST and B-tree indexes (<code>NFR-01</code>, <code>NFR-06</code>). In citizen searches (<code>FR-03</code>, <code>FR-04</code>, <code>NFR-08</code>), the SQL <code>WHERE</code> clause filters only <code>Active</code> and <code>Verified</code> shifts; nearby EGO stops (&lt;= 300 m) are optional (<code>FR-05</code>), while the 112 and e-Devlet notice is required (<code>NFR-03</code>). A database trigger (<code>feedback_closed_review</code> in <code>sql/schema.sql</code>) implements <code>FR-11</code> by moving an <code>Active</code> shift to <code>UnderReview</code> when a <code>closed</code> report is inserted. Shift-change requests (<code>UC-04</code> / <code>FR-12</code>) do not have a separate table in this prototype; only the resulting <code>Reassigned</code> shift and new replacement shift are stored.
+</p>
+
+<div class="page-break"></div>
+
+<h2>4. Entity-Relationship (ER) Diagram</h2>
+<p>
+  The database schema has <b>7 tables</b>: 6 core entities plus 1 many-to-many link table (<code>pharmacy_bus_stop</code>). This satisfies the minimum 5-entity rule and allows every table to hold at least 200 rows. Figure 1 shows the ER diagram in Crow's Foot notation.
+</p>
+
+<div class="fig">
+  <img src="../diagrams/er_diagram.png" alt="Entity-Relationship Diagram" style="max-height: 410px;">
+  <div class="fig-cap"><b>Figure 1.</b> Entity-Relationship (ER) diagram of the Night Pharmacy Access PostGIS database (7 tables).</div>
+</div>
+
+<p>
+  Three modelling choices are worth noting. First, <code>access_query.recommended_pharmacy_id</code> is nullable (<code>0..1</code> on the <code>pharmacy</code> end) because if a citizen searches when no active verified pharmacy is available, the anonymous query is still recorded with <code>NULL</code>, matching Branch 2 of the Sequence diagram. Second, <code>pharmacy_bus_stop</code> pre-stores pharmacy-to-stop pairs within 500 m straight-line distance (<code>EPSG:32636</code>) so <code>Q5</code> does not compute all pairwise distances at query time. Third, OpenStreetMap street segments (<code>road_edge</code> and <code>road_vertex</code>) are loaded into PostGIS as a separate routing layer for <code>pgRouting</code> and are not drawn as business entities in the ER model.
+</p>
+
+<div class="page-break"></div>
+
+<h2>5. Supporting UML Design Diagrams</h2>
+<p>
+  Three UML diagrams support the ER model: a <b>Use-Case diagram</b> (actors and scope), a <b>State-Machine diagram</b> (status rules of a <code>duty_shift</code>), and a <b>Sequence diagram</b> (time-ordered flow of the citizen search <code>UC-01</code>).
+</p>
+
+<h3>5.1 Use-Case Diagram</h3>
+<p>
+  Figure 2 connects all 5 stakeholders to 9 use cases (<code>UC-01</code> to <code>UC-09</code>). Following Turkish pharmacy regulations, <code>UC-05</code> connects both the Ankara Chamber of Pharmacists (draft preparation) and the Provincial Health Directorate (approval). Required steps in <code>UC-01</code> (logging to a 500 m cell, road distance, and the 112/e-Devlet notice) are shown as <code>&lt;&lt;include&gt;&gt;</code>, while optional transit stops (<code>FR-05</code>) are shown as <code>&lt;&lt;extend&gt;&gt;</code>.
+</p>
+
+<div class="fig">
+  <img src="../diagrams/use_case_diagram.png" alt="Use Case Diagram" style="max-height: 345px;">
+  <div class="fig-cap"><b>Figure 2.</b> UML Use-Case diagram showing 5 stakeholders, 9 use cases, and <code>&lt;&lt;include&gt;&gt;</code> / <code>&lt;&lt;extend&gt;&gt;</code> links.</div>
+</div>
+
+<h3>5.2 State-Machine Diagram (<code>DutyShift</code>)</h3>
+<p>
+  Figure 3 defines the 7 permitted states of a <code>duty_shift</code> record. A draft shift moves from <code>Planned</code> to <code>Published</code> only when <code>[approved by Directorate]</code>. It transitions to <code>Active</code> when <code>start_time</code> is reached (19:00 on weekdays, 09:30 on weekend full-day shifts) and to <code>Completed</code> when <code>end_time</code> is reached (08:30 or 09:30). If a citizen sends a <code>closed</code> report, the shift moves to <code>UnderReview</code> and is hidden from search results until checked by the Chamber. If a backup pharmacy takes over, the old shift enters <code>Reassigned</code> (an end state) and a new shift record is created for the replacement pharmacy so it can activate even after 19:00. An unresolved <code>UnderReview</code> shift moves to <code>Completed</code> at <code>end_time</code> so no shift stays stuck.
+</p>
+
+<div class="fig">
+  <img src="../diagrams/state_machine_diagram.png" alt="State Machine Diagram" style="max-height: 265px;">
+  <div class="fig-cap"><b>Figure 3.</b> UML State-Machine diagram for <code>duty_shift.status</code> (7 states, 3 end states).</div>
+</div>
+
+<div class="page-break"></div>
+
+<h3>5.3 Sequence Diagram (<code>UC-01</code>: Find Nearest On-Duty Pharmacies)</h3>
+<p>
+  The user's coordinate (<code>rawCoord</code>) is used only in memory during KNN candidate selection and <code>pgr_dijkstra</code> routing so distances are not distorted by 500 m cell centroids. Before writing a row to <code>access_query</code>, <code>:PrivacyFilter</code> resolves the containing 500 m <code>cell_id</code> via <code>ST_Contains</code> and deletes <code>rawCoord</code>. The <code>alt</code> block handles both normal results and the fallback case where no active verified pharmacy is found (logging <code>NULL</code> and warning the user to check e-Devlet or call 112).
+</p>
+
+<div class="fig">
+  <img src="../diagrams/sequence_diagram.png" alt="Sequence Diagram" style="max-height: 410px;">
+  <div class="fig-cap"><b>Figure 4.</b> UML Sequence diagram for <code>UC-01</code> showing in-memory routing, KVKK 500 m rounding, and fallback handling.</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>6. Real-Life Dataset Integration and Database Realisation (PostGIS)</h2>
+<h3>6.1 Real-Life Datasets Integrated</h3>
+<p>
+  Five real-world sources and one derived link table were cleaned, clipped to OpenStreetMap district boundaries for Çankaya and Yenimahalle, and loaded into PostgreSQL 18 (PostGIS 3.6 + pgRouting 4.0.1) under the database <code>gece_eczane</code>:
+</p>
+<ol>
+  <li><b>Pharmacies (<code>pharmacy</code>, 767 rows, 100% real):</b> 761 community pharmacies (<code>amenity=pharmacy</code>) from OpenStreetMap (after removing one 4 m duplicate between <i>Eczane Temel</i> and <i>Temel Eczanesi</i>; 12 OSM entries had no name tag and carry placeholder names such as <code>Eczane #379</code>), plus 6 real on-duty pharmacies from the 19-20 Dec e-Devlet lists that were not mapped in OSM (geocoded via Nominatim and verified inside district polygons).</li>
+  <li><b>EGO Bus Stops (<code>bus_stop</code>, 2,370 rows, 100% real):</b> Clipped from the course EGO dataset (<code>bus_stops.gpkg</code>; 1,437 stops in Çankaya, 933 in Yenimahalle). CP1252/UTF-8 encoding errors (1,588 rows) and repeated <code>Mh.Mh.</code> text (430 rows) were fixed; 84 stops in the source file had no street name (stored as <code>- -</code>).</li>
+  <li><b>Derived Pharmacy-Bus Stop Table (<code>pharmacy_bus_stop</code>, 8,951 rows):</b> Straight-line pairs within 500 m computed in <code>EPSG:32636</code>.</li>
+  <li><b>Gridded Population (<code>population_cell</code>, 3,426 rows, 100% real):</b> WorldPop 2020 100 m constrained UN-adjusted raster for Turkey (Bondarenko et al., 2020) summed into a 500 m flat-top hexagonal grid in <code>EPSG:32636</code>. Total study-area population is <b>1,252,184</b> (Çankaya: 745,381 across 2,252 cells; Yenimahalle: 506,803 across 1,174 cells).</li>
+  <li><b>Street Network (<code>road_edge</code>, 51,233 edges; <code>road_vertex</code>, 35,222 vertices, 100% real):</b> OpenStreetMap vehicle street network (motorway through residential/living_street) split at shared OSM nodes with lengths in <code>EPSG:32636</code>. A <code>pgr_connectedComponents</code> check showed <b>34,993 of 35,222 vertices (99.35%)</b> belong to one connected component.</li>
+  <li><b>Official e-Devlet Lists + Synthetic Operational Records (<code>duty_shift</code>, <code>access_query</code>, <code>feedback</code>):</b> Official e-Devlet lists for <b>19 Dec</b> and <b>20 Dec 2026</b> were collected manually: <code>(9 + 4) x 2 nights = 26</code> real shifts (<code>is_synthetic = FALSE</code>). Because e-Devlet only shows today and tomorrow, the other 28 days of the 30-day schedule were filled with randomly sampled real OSM pharmacies (<code>is_synthetic = TRUE</code>, 409 total shifts covering all 7 states). In addition, 500 population-weighted synthetic <code>access_query</code> rows (18 with <code>NULL</code> pharmacy; estimated distances use <code>1.28 x straight-line</code>, lower than Q1's 1.65-1.93 road ratios) and 250 synthetic <code>feedback</code> rows were generated.</li>
+</ol>
+
+<h3>6.2 Database Realisation and Indexing</h3>
+<p>
+  All tables, <code>CHECK</code> constraints, GiST/B-tree indexes, and the <code>feedback_closed_review</code> trigger (<code>FR-11</code>) are defined in <code>sql/schema.sql</code> and built cleanly from scratch via <code>load_real_layers.sql</code> and <code>seed_operational_data.sql</code>. After adding functional GiST indexes on <code>ST_Transform(geom, 32636)</code> for <code>population_cell</code> and <code>road_vertex</code>, running all 6 queries in <code>sql/queries.sql</code> took <b>2.88 seconds</b> on my PostgreSQL 18 machine (and ~4.8 s in an independent PostgreSQL 16 test).
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Table Name</th>
+      <th class="num">Total Rows</th>
+      <th class="num">Real Rows</th>
+      <th class="num">Synthetic Rows</th>
+      <th>Geometry / Spatial Index</th>
+      <th>>= 200 Rule</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>pharmacy</code></td><td class="num">767</td><td class="num">767</td><td class="num">0</td><td><code>Point (4326)</code>, GiST</td><td>Pass</td></tr>
+    <tr><td><code>duty_shift</code></td><td class="num">409</td><td class="num">26</td><td class="num">383</td><td>B-tree on <code>(shift_date, status, verification_status)</code></td><td>Pass</td></tr>
+    <tr><td><code>bus_stop</code></td><td class="num">2,370</td><td class="num">2,370</td><td class="num">0</td><td><code>Point (4326)</code>, GiST</td><td>Pass</td></tr>
+    <tr><td><code>pharmacy_bus_stop</code></td><td class="num">8,951</td><td class="num">8,951</td><td class="num">0</td><td>Composite PK <code>(pharmacy_id, stop_id)</code>, B-tree</td><td>Pass</td></tr>
+    <tr><td><code>population_cell</code></td><td class="num">3,426</td><td class="num">3,426</td><td class="num">0</td><td><code>Polygon (4326)</code>, GiST (4326 &amp; 32636)</td><td>Pass</td></tr>
+    <tr><td><code>access_query</code></td><td class="num">500</td><td class="num">0</td><td class="num">500</td><td>FK to <code>population_cell</code> &amp; nullable FK to <code>pharmacy</code></td><td>Pass</td></tr>
+    <tr><td><code>feedback</code></td><td class="num">250</td><td class="num">0</td><td class="num">250</td><td>FK to <code>duty_shift</code>, B-tree on type &amp; review status</td><td>Pass</td></tr>
+    <tr><td><code>road_edge</code> (routing)</td><td class="num">51,233</td><td class="num">51,233</td><td class="num">0</td><td><code>LineString (4326)</code>, GiST + source/target B-tree</td><td>Routing layer</td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>7. Sample Queries and Analytical Findings</h2>
+<p>
+  Six spatial and analytical SQL queries (<code>Q1</code>-<code>Q6</code> in <code>sql/queries.sql</code>, with <code>\set threshold_m 2000</code> and full outputs in <code>sql/query_results.txt</code>) were executed on <code>gece_eczane</code>. These queries test <code>UC-01</code>, <code>UC-02</code>, <code>UC-06</code>, <code>UC-07</code>, <code>UC-08</code>, and <code>UC-09</code>; <code>UC-03</code>, <code>UC-04</code>, and <code>UC-05</code> remain at the conceptual design level.
+</p>
+
+<h3>7.1 Q1: Nearest 3 Active, Verified On-Duty Pharmacies Tonight (UC-01)</h3>
+<p>
+  Starting from Hacettepe Beytepe Campus (<code>32.7350, 39.8658</code>, snapping 72 m to the nearest road vertex) at <code>2026-12-19 23:00</code>, Q1 filters for <code>status = 'Active' AND verification_status = 'Verified'</code>, shortlists candidates via PostGIS KNN (<code>&lt;-&gt;</code>), computes shortest road-network paths with <code>pgr_dijkstra</code>, and joins EGO stops within 300 m straight-line distance.
+</p>
+
+<pre>-- Excerpt of Q1 (full parameterized query in sql/queries.sql using :threshold_m = 2000)
+SELECT c.name, c.district, ROUND(c.straight_m::NUMERIC, 1) AS straight_m, r.network_distance_m,
+       (r.network_distance_m &lt;= :threshold_m) AS within_2km, COALESCE(ns.stops_within_300m, 0) AS bus_stops_300m
+FROM knn_candidates c
+JOIN pgr_dijkstra('SELECT edge_id AS id, source, target, cost, reverse_cost FROM road_edge',
+                  start_vid, candidate_vids, directed := FALSE) r ON ...
+ORDER BY r.network_distance_m ASC LIMIT 3;</pre>
+
+<table>
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Pharmacy Name</th>
+      <th>District</th>
+      <th class="num">Straight (m)</th>
+      <th class="num">Road (m)</th>
+      <th class="num">Ratio</th>
+      <th class="num">Stops &lt;=300m</th>
+      <th>Nearest Stop &amp; Routes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td><td><b>Özek Eczanesi</b> (Beytepe)</td><td>Çankaya</td><td class="num">2,027.4</td><td class="num"><b>3,921.9</b></td><td class="num">1.93</td><td class="num">2</td><td>12947 Beytepe Mh. Kanuni Sultan Süleyman Blv. [584] (7 m)</td>
+    </tr>
+    <tr>
+      <td>2</td><td><b>Berilya Eczanesi</b> (Ümitköy)</td><td>Çankaya</td><td class="num">4,220.7</td><td class="num"><b>6,945.5</b></td><td class="num">1.65</td><td class="num">3</td><td>10416 Mutlukent Mh. 2432. Cd. [570, 570-1] (197 m)</td>
+    </tr>
+    <tr>
+      <td>3</td><td><b>Taşkent Eczanesi</b></td><td>Çankaya</td><td class="num">7,079.8</td><td class="num"><b>12,412.1</b></td><td class="num">1.75</td><td class="num">6</td><td>10909 Gökkuşağı Mh. 1164. Cd. [263-4, 481-1, 481-6] (45 m)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+  <b>Result notes for Q1:</b> From Beytepe Campus, the road-to-straight-line distance ratios for the top three pharmacies are <b>1.93</b>, <b>1.65</b>, and <b>1.75</b>. Part of this detour comes from campus road geometry and because <code>road_edge</code> excludes footpaths and service roads. The synthetic <code>UnderReview</code> shift on the same night (<code>shift_id = 383</code>, <i>Eczane Fikret</i>, 11.6 km away) is filtered out by the <code>WHERE</code> clause (<code>NFR-08</code>).
+</p>
+
+<h3>7.2 Q2 &amp; Q3: Uncovered Population (&gt; 2 km) and Local SDG 3.8 Indicator (UC-08)</h3>
+<p>
+  Both Q2 and Q3 run multi-source <code>pgr_drivingDistance(..., :threshold_m, directed := FALSE)</code> from all active, completed, or published verified pharmacies on each night. A 500 m hexagon is marked covered if any reachable road vertex lies within <b>150 m</b> of the polygon (<code>ST_DWithin</code> in <code>EPSG:32636</code>), which assigns the entire cell's population as covered. Figure 5 shows the 19 Dec real e-Devlet coverage map, and Figure 6 compares all 7 nights (14-20 Dec 2026).
+</p>
+
+<div class="fig">
+  <img src="./figures/fig1_access_map_19dec.png" alt="19 Dec 2026 Accessibility Map" style="max-height: 340px;">
+  <div class="fig-cap"><b>Figure 5.</b> Night-time accessibility map for the real official e-Devlet schedule on 19 Dec 2026 (n = 13 pharmacies; main populated area shown), comparing covered (&lt;= 2 km) and uncovered (&gt; 2 km) 500 m hexagons and the 3.92 km <code>pgRouting</code> path from Beytepe.</div>
+</div>
+
+<div class="page-break"></div>
+
+<div class="fig">
+  <img src="./figures/fig2_sdg_access_trend.png" alt="7-Night SDG 3.8 Access Trend" style="max-height: 255px;">
+  <div class="fig-cap"><b>Figure 6.</b> Seven-night comparison of the local SDG 3.8 indicator (% population within 2 km road distance) across Çankaya and Yenimahalle, separating synthetic nights (14-18 Dec) from real official e-Devlet nights (19-20 Dec).</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Data Origin</th>
+      <th class="num">Çankaya Covered Pop</th>
+      <th class="num">Çankaya Access (%)</th>
+      <th class="num">Yenimahalle Covered Pop</th>
+      <th class="num">Yenimahalle Access (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>2026-12-14</td><td>Synthetic</td><td class="num">388,616</td><td class="num">52.14%</td><td class="num">206,699</td><td class="num">40.78%</td></tr>
+    <tr><td>2026-12-15</td><td>Synthetic</td><td class="num">325,202</td><td class="num">43.63%</td><td class="num">148,965</td><td class="num">29.39%</td></tr>
+    <tr><td>2026-12-16</td><td>Synthetic</td><td class="num">369,642</td><td class="num">49.59%</td><td class="num">189,548</td><td class="num">37.40%</td></tr>
+    <tr><td>2026-12-17</td><td>Synthetic</td><td class="num">391,240</td><td class="num">52.49%</td><td class="num">203,132</td><td class="num">40.08%</td></tr>
+    <tr><td>2026-12-18</td><td>Synthetic</td><td class="num">391,326</td><td class="num">52.50%</td><td class="num">183,469</td><td class="num">36.20%</td></tr>
+    <tr><td><b>2026-12-19</b></td><td><b>Real (e-Devlet)</b></td><td class="num"><b>417,217</b></td><td class="num"><b>55.97%</b></td><td class="num"><b>221,226</b></td><td class="num"><b>43.65%</b></td></tr>
+    <tr><td><b>2026-12-20</b></td><td><b>Real (e-Devlet)</b></td><td class="num"><b>436,424</b></td><td class="num"><b>58.55%</b></td><td class="num"><b>224,232</b></td><td class="num"><b>44.24%</b></td></tr>
+  </tbody>
+</table>
+
+<p>
+  <b>Findings from Q2 &amp; Q3:</b> On 19 Dec 2026 (real e-Devlet list), about <b>613,741 residents (49.0% of the WorldPop total)</b> live more than 2 km by road from any on-duty pharmacy: <b>328,164 people (664 cells)</b> in Çankaya and <b>285,577 people (436 cells)</b> in Yenimahalle. Both real e-Devlet nights exceed all five synthetic nights in both districts. Synthetic averages are 50.07% in Çankaya and 36.77% in Yenimahalle, compared to real averages of 57.26% and 43.95% (about <b>7.2 percentage points higher</b> in each district). The real lists appear more evenly spread than random draws, though two nights are not enough to claim a general pattern. Across all 7 nights, Yenimahalle trails Çankaya by <b>11.4 points (14 Dec) to 16.3 points (18 Dec)</b>. One possible reason is pharmacy supply per resident: Yenimahalle operates with 4 on-duty pharmacies for 507k residents versus 9 for 745k in Çankaya. (Under ECZ-KLVZ-09 Article 5, metropolitan provinces must keep at least 1/35 of pharmacies on duty province-wide; 13 across our 2 districts out of 767 OSM entries reflects both province-level pooling and closed/unverified OSM points.) In Figure 5, the largest uncovered clusters in Çankaya sit in central-west neighborhoods around <b>Mevlana Bulvarı, Balgat, and Söğütözü</b> (top cells: 2,417, 2,348, and 2,278 people) alongside southwest and western areas (Yaşamkent, Alacaatlı, Beytepe). In Yenimahalle, the Batıkent-Demetevler belt holds roughly 66k uncovered residents (23%), while the densest single uncovered cells sit in western Yenimahalle (4,918 and 3,476 people near Ahsen/Alcan Sk.) and northern Yenimahalle (Fatih Cd. and Kırandağ Cd.).
+</p>
+
+<h3>7.3 Q4, Q5, and Q6: Duty Counts, Transit Gaps (SDG 11.2.1), and Feedback</h3>
+<div class="two-col">
+  <div>
+    <p><b>Q4 (30-Day Duty Count, UC-07):</b> Q4 excludes <code>Cancelled</code> (8), <code>Reassigned</code> (10), unverified <code>Planned</code> (13), and <code>Disputed/UnderReview</code> (1) shifts, leaving <code>409 - 32 = 377</code> valid verified shifts (261 in Çankaya, 116 in Yenimahalle). Across 767 pharmacies, 425 had 0 shifts, 307 had 1 shift, and 35 had 2 shifts (mean 0.49 in Çankaya, 0.50 in Yenimahalle). Because 28 of 30 nights (93.6%) are synthetic, this result shows the query works properly; measuring real fairness would require multi-month official lists.</p>
+    <p><b>Q6 (Closed Feedback, UC-02 &amp; UC-06):</b> Groups <code>closed</code> reports per shift. Live output flags <code>shift_id = 383</code> (19 Dec, <i>Eczane Fikret</i>) as <code>UnderReview</code> with 2 reports (1 open, 1 investigating), along with past <code>Reassigned</code> and <code>Cancelled</code> shifts.</p>
+  </div>
+  <div>
+    <p><b>Q5 (EGO Stop Gaps &lt;= 300 m, UC-09):</b> Over the 7-night week, <b>4 on-duty pharmacies</b> had no EGO stop within 300 m straight-line distance (including two real e-Devlet pharmacies). Because all four nearest stops lie between 313 and 461 m, none would be flagged under the official UN SDG 11.2.1 threshold of 500 m:</p>
+    <table>
+      <thead><tr><th>Pharmacy</th><th>District</th><th class="num">Nearest Stop (m)</th></tr></thead>
+      <tbody>
+        <tr><td>Viola Eczanesi</td><td>Çankaya</td><td class="num">460.6</td></tr>
+        <tr><td><b>Panora Eczanesi</b> (real)</td><td>Çankaya</td><td class="num">381.1</td></tr>
+        <tr><td>Eczane Orkide</td><td>Çankaya</td><td class="num">314.0</td></tr>
+        <tr><td><b>Ayçiçek Eczanesi</b> (real)</td><td>Yenimahalle</td><td class="num">313.3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>8. Discussion, Limitations, and Future Work</h2>
+<h3>8.1 Summary of What Works and What Stays in Design</h3>
+<p>
+  The database setup in PostgreSQL 18 (PostGIS + <code>pgRouting</code>) runs end-to-end from <code>schema.sql</code> through <code>queries.sql</code> with real OSM, EGO, WorldPop, and e-Devlet data. Six queries (<code>Q1</code>-<code>Q6</code>), the <code>FR-11</code> trigger, and the QGIS project (<code>qgis/night_pharmacy_access.qgz</code>) are implemented and tested. Calculating all 6 queries across 51,233 road edges and 3,426 population cells takes around 3-5 seconds on a desktop PC, which means the SDG access rate and uncovered-cell layers can be recalculated within seconds whenever a new daily duty list is added. At the same time, parts of the conceptual model remain outside this database prototype: pharmacist schedule browsing (<code>UC-03</code>), shift-change request forms (<code>UC-04</code> / <code>FR-12</code>), and the Chamber-Directorate approval interface (<code>UC-05</code>) are modelled in the UML diagrams and requirements, while the database stores only their final shift states.
+</p>
+
+<h3>8.2 Limitations</h3>
+<ul>
+  <li><b>WorldPop 2020 vs. current population:</b> WorldPop 2020 totals in our grid are lower than TÜİK ADNKS 2025 district counts: 745,381 vs. 952,198 in Çankaya (~78%) and 506,803 vs. 721,531 in Yenimahalle (~70%). Relative access percentages are less sensitive to this gap, but absolute uncovered counts (such as 328,164 in Çankaya) are likely lower bounds.</li>
+  <li><b>EGO schedules after midnight and straight-line stop distances:</b> Regular EGO lines run during evening (19:00-24:00), morning (06:00-08:30), and Sunday shifts, but most routes stop between 00:00 and 06:00. Because the EGO dataset lacks GTFS timetables, Q5 measures static stop locations, not post-midnight bus service. Stop links in <code>pharmacy_bus_stop</code> also use straight-line distance instead of street-network walking distance (as in UN SDG 11.2.1's 500 m standard).</li>
+  <li><b>Road network coverage and directionality:</b> <code>road_edge</code> contains only vehicle road classes (motorway through living_street) and ignores one-way rules (<code>cost = reverse_cost = length_m</code>). Footpaths, pedestrian areas, and service roads are excluded, so distances approximate street travel for both walking and driving without capturing pedestrian shortcuts or one-way car detours.</li>
+  <li><b>150 m covered-cell rule and 2 km threshold:</b> In Q2 and Q3, if any reachable road vertex lies within 150 m of a 500 m hexagon, the whole cell's population is counted as covered, which slightly overstates coverage at the 2 km fringe. The 2 km threshold itself is a project choice (parameterized via <code>\set threshold_m 2000</code> in <code>queries.sql</code>), not a clinical rule.</li>
+  <li><b>Two-night real e-Devlet sample:</b> Public e-Devlet and Chamber portals show only today and tomorrow, so only 19-20 Dec 2026 are real duty lists while the other 28 nights are synthetic (marked via <code>is_synthetic</code>).</li>
+</ul>
+
+<h3>8.3 Future Work</h3>
+<ul>
+  <li><b>Full E2SFCA model:</b> Adding a pharmacist staffing column to <code>duty_shift</code> and distance-decay weights to Q3 to compute a full spatiotemporal E2SFCA index comparable to Roubin et al. (2025).</li>
+  <li><b>GTFS and pedestrian routing:</b> Adding EGO night-bus GTFS schedules (00:00-06:00) and OSM footpaths/one-way rules so walking and driving times can be modelled separately.</li>
+  <li><b>Multi-month official data:</b> Recording daily e-Devlet rosters over several months across all 25 districts of Ankara to evaluate real duty-load balance (<code>Q4</code>) and weekday-versus-weekend shifts.</li>
+</ul>
+
+<h2>9. References</h2>
+<ul>
+  <li>Bondarenko, M., Kerr, D., Sorichetta, A., &amp; Tatem, A. J. (2020). <i>Census/projection-disaggregated gridded population datasets, adjusted to match the corresponding UNPD 2020 estimates, for 183 countries in 2020 using Built-Settlement Growth Model (BSGM) outputs</i>. WorldPop, University of Southampton. https://doi.org/10.5258/SOTON/WP00685</li>
+  <li>OpenStreetMap contributors. (2026). <i>OpenStreetMap data for Çankaya and Yenimahalle, Ankara (ODbL)</i>. https://www.openstreetmap.org</li>
+  <li>Republic of Turkey. (2016). <i>Personal Data Protection Law (KVKK), Law No. 6698</i> (Article 6: Special categories of personal data).</li>
+  <li>Republic of Turkey, Official Gazette. (14 March 2023). <i>Eczacılar ve Eczaneler Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik</i> (No. 32132).</li>
+  <li>Republic of Turkey, Ministry of Health (TİTCK). (2023, first published 12 May 2023). <i>Nöbetçi Eczanelerin Belirlenmesine İlişkin Kılavuz (ECZ-KLVZ-09)</i>, Article 5; and Official e-Devlet Duty Pharmacy Service: https://www.turkiye.gov.tr/saglik-titck-nobetci-eczane-sorgulama</li>
+  <li>Roubin, S., Holler, J., &amp; Kedron, P. (2025). Urban-rural disparities in spatiotemporal accessibility of pharmacy care: a case study of Vermont, USA. <i>BMC Health Services Research</i>, 25, 1484. https://doi.org/10.1186/s12913-025-13653-1</li>
+  <li>TÜİK (Turkish Statistical Institute). (2025). <i>Address Based Population Registration System (ADNKS) 2025 District Population Results (Ankara: Çankaya &amp; Yenimahalle)</i>.</li>
+  <li>United Nations / UN-Habitat. (2023). <i>SDG Indicator 11.2.1 Metadata: Proportion of population that has convenient access to public transport</i>; and <i>SDG Indicators 3.8.1 &amp; 3.b.3</i>. https://unstats.un.org/sdgs/metadata/</li>
+</ul>
+
+</body>
+</html>
