@@ -114,12 +114,3 @@ night-pharmacy-access/
     └── figures/                                        19 Dec access map and 7-night SDG chart (PNG)
 ```
 
-## 9. Schedule
-
-| Week | Date | Task | Status |
-|---|---|---|---|
-| W1 | 8 December | GitHub repo, SDGs, Scopus paper, problem definition, legal/ethical notes, Requirements - I | Done |
-| W2 | 15 December | Requirements - II, ER diagram and 3 UML diagrams | Done |
-| W3 | 22 December | Database setup in PostGIS and sample queries | Done |
-| Final | 27 December | Final report (max 10 pages) | Done (9 pages) |
-
