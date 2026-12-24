@@ -109,8 +109,8 @@ night-pharmacy-access/
 │   ├── queries.sql              Row check + Q1-Q6 spatial and analytical queries (W3)
 │   └── query_results.txt        Live PostgreSQL 18 / PostGIS 3.6 / pgRouting 4.0.1 output (W3)
 └── report/
-    ├── GMT352_Final_Report_Talha_Dogru_2220674012.pdf  Final report (9 pages, ready for submission)
-    ├── final_report.html                               Editable HTML source (opens in browser or Word)
-    └── figures/                                        19 Dec access map and 7-night SDG chart (PNG)
+    ├── GMT352_Final_Report_Talha_Dogru_2220674012.pdf   Final report (PDF, ready for submission)
+    ├── GMT352_Final_Report_Talha_Dogru_2220674012.docx  Editable Word source
+    └── figures/                                         19 Dec access map and 7-night SDG chart (PNG)
 ```
 

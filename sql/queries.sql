@@ -298,7 +298,7 @@ CROSS JOIN LATERAL (
         bs.stop_name,
         ST_Distance(ST_Transform(dp.geom, 32636), ST_Transform(bs.geom, 32636)) AS dist_m
     FROM bus_stop bs
-    ORDER BY bs.geom <-> dp.geom
+    ORDER BY ST_Distance(ST_Transform(dp.geom, 32636), ST_Transform(bs.geom, 32636))
     LIMIT 1
 ) nearest
 WHERE NOT EXISTS (

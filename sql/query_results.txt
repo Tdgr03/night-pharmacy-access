@@ -50,7 +50,7 @@
  pharmacy_id |  pharmacy_name   |  district   |             address             |                 nearest_ego_stop                  | nearest_stop_distance_m 
 -------------+------------------+-------------+---------------------------------+---------------------------------------------------+-------------------------
          461 | Viola Eczanesi   | Çankaya     | Çankaya, Ankara                 | 11348 - Yukarı Dikmen Mh.Turan Güneş Blv.Çankaya  |                   460.6
-         341 | Panora Eczanesi  | Çankaya     | Çankaya, Ankara                 | 11360 - -                                         |                   381.1
+         341 | Panora Eczanesi  | Çankaya     | Çankaya, Ankara                 | 11344 - Oran Mh.Turan Güneş Blv.Çankaya           |                   363.0
           33 | Eczane Orkide    | Çankaya     | Çankaya, Ankara                 | 12264 - Güvenevler Mh.Farabi Sk.Çankaya           |                   314.0
          767 | Ayçiçek Eczanesi | Yenimahalle | DEMETGÜL MAH. 418. CAD. NO:14/A | 20641 - 25 Mart Mh.Şht.Cem Ersever Cd.Yenimahalle |                   313.3
 (4 rows)
